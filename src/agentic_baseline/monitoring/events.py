@@ -7,7 +7,7 @@ from uuid import uuid4
 
 
 class EventLogger:
-    def __init__(self, path: Path):
+    def __init__(self, path: Path) -> None:
         self.path = path
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = Lock()

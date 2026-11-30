@@ -67,7 +67,7 @@ async def build_agent(
         response_format=agent_config.response_format,
     )
 
-def _build_chat_model(agent_config: AgentConfig):
+def _build_chat_model(agent_config: AgentConfig) -> ChatGoogleGenerativeAI | ChatOpenRouter:
     provider = agent_config.model_provider.lower()
     model_name = agent_config.model
 

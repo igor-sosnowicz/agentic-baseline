@@ -6,8 +6,8 @@ from uuid import uuid4
 from agentic_baseline.reporting.schemas import Report
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
-REPORTS_DIRECTORY = PROJECT_ROOT / "data" / "reports"
+PROJECT_ROOT: Path = Path(__file__).resolve().parents[3]
+REPORTS_DIRECTORY: Path = PROJECT_ROOT / "data" / "reports"
 
 
 def save_report(report: Report) -> dict[str, str]:

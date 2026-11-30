@@ -80,7 +80,7 @@ class ExperimentCallbackHandler(BaseCallbackHandler):
         logger: EventLogger,
         agent_id: str,
         model_name: str
-    ):
+    ) -> None:
         self.context = context
         self.logger = logger
         self.agent_id = agent_id
@@ -108,13 +108,13 @@ class ExperimentCallbackHandler(BaseCallbackHandler):
 
     def on_llm_start(
         self,
-        serialized,
-        prompts,
+        serialized: dict | None,
+        prompts: list[str],
         *,
-        run_id,
-        parent_run_id=None,
+        run_id: Any,
+        parent_run_id: Any = None,
         **kwargs,
-    ):
+    ) -> None:
         self.model_calls += 1
         self.started[run_id] = time.perf_counter_ns()
 
@@ -131,12 +131,12 @@ class ExperimentCallbackHandler(BaseCallbackHandler):
 
     def on_llm_end(
         self,
-        response,
+        response: Any,
         *,
-        run_id,
-        parent_run_id=None,
+        run_id: Any,
+        parent_run_id: Any = None,
         **kwargs,
-    ):
+    ) -> None:
         start = self.started.pop(run_id, None)
 
         duration_ms = (
@@ -164,12 +164,12 @@ class ExperimentCallbackHandler(BaseCallbackHandler):
 
     def on_llm_error(
         self,
-        error,
+        error: Exception,
         *,
-        run_id,
-        parent_run_id=None,
+        run_id: Any,
+        parent_run_id: Any = None,
         **kwargs,
-    ):
+    ) -> None:
         start = self.started.pop(run_id, None)
 
         self.logger.log(
@@ -188,13 +188,13 @@ class ExperimentCallbackHandler(BaseCallbackHandler):
 
     def on_tool_start(
         self,
-        serialized,
-        input_str,
+        serialized: dict | None,
+        input_str: str,
         *,
-        run_id,
-        parent_run_id=None,
+        run_id: Any,
+        parent_run_id: Any = None,
         **kwargs,
-    ):
+    ) -> None:
         self.tool_calls += 1
         self.started[run_id] = time.perf_counter_ns()
 
@@ -213,12 +213,12 @@ class ExperimentCallbackHandler(BaseCallbackHandler):
 
     def on_tool_end(
         self,
-        output,
+        output: Any,
         *,
-        run_id,
-        parent_run_id=None,
+        run_id: Any,
+        parent_run_id: Any = None,
         **kwargs,
-    ):
+    ) -> None:
         start = self.started.pop(run_id, None)
 
         self.logger.log(
@@ -236,12 +236,12 @@ class ExperimentCallbackHandler(BaseCallbackHandler):
 
     def on_tool_error(
         self,
-        error,
+        error: Exception,
         *,
-        run_id,
-        parent_run_id=None,
+        run_id: Any,
+        parent_run_id: Any = None,
         **kwargs,
-    ):
+    ) -> None:
         start = self.started.pop(run_id, None)
 
         self.logger.log(
@@ -260,13 +260,13 @@ class ExperimentCallbackHandler(BaseCallbackHandler):
     # for test purposes
     def on_chat_model_start(
         self,
-        serialized,
-        messages,
+        serialized: dict | None,
+        messages: list,
         *,
-        run_id,
-        parent_run_id=None,
+        run_id: Any,
+        parent_run_id: Any = None,
         **kwargs,
-    ):
+    ) -> None:
         self.model_calls += 1
         self.started[run_id] = time.perf_counter_ns()
 
@@ -285,7 +285,7 @@ class ExperimentCallbackHandler(BaseCallbackHandler):
             messages=str(messages),
         )
 
-    def record_usage(self, response):
+    def record_usage(self, response: Any) -> tuple[dict, float | None]:
         usage = extract_usage(response)
 
         input_tokens = usage["input_tokens"]

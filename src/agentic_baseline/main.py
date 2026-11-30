@@ -7,7 +7,7 @@ from loguru import logger
 from agentic_baseline.experiments.runner import run_baseline #only baseline for now
 
 
-async def async_main(args):
+async def async_main(args: argparse.Namespace) -> None:
     load_dotenv()
 
     result = await run_baseline(
@@ -36,7 +36,7 @@ async def async_main(args):
     )
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser()
 
     parser.add_argument(
