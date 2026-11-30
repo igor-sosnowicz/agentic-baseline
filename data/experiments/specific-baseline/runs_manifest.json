@@ -1,0 +1,16 @@
+{
+  "variant": "specific-baseline",
+  "runs": [
+    {
+      "run_index": 0,
+      "run_id": "31c32cf9-a858-46d0-b0cd-2983507ef796",
+      "output_dir": "/home/igor/agentic-baseline/data/experiments/specific-baseline/run_31c32cf9-a858-46d0-b0cd-2983507ef796",
+      "seed": 2910276254,
+      "base_seed": 20261202,
+      "config_hash": "af0a0f4129c51635e2c01215d8169e5a204c51d923014fd6b4b0f82cb4e47fcf",
+      "status": "ok",
+      "error_type": null,
+      "error": null
+    }
+  ]
+}

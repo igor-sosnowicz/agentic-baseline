@@ -3,20 +3,41 @@ from typing import Literal
 
 from langchain.agents.structured_output import ProviderStrategy
 from langchain.tools import BaseTool
-from pydantic import BaseModel, Field, HttpUrl
+from pydantic import BaseModel, Field, HttpUrl, model_validator
 from enum import StrEnum
 
 
 class AgentConfig(BaseModel):
     name: str
-    model: str
-    model_provider: str
+    model: str | list[str]
+    model_provider: str | list[str]
     reasoning_effort: Literal["none", "minimal", "low", "medium", "high", "xhigh"]
     tools: list[BaseTool]
     system_prompt_path: Path
     agent_state: type  # Actually type[AgentState] but Pydantic fails to validate it.
     # For structured output. For example: response_format=ProviderStrategy(YourPydanticModel).
     response_format: ProviderStrategy[BaseModel] | None = None
+    # If set, forces the model to call tools (e.g. "required") when tools are available.
+    tool_choice: str | None = None
+    # If set, forces the very first model call to call this specific tool.
+    first_tool: str | None = None
+
+    @model_validator(mode="after")
+    def _normalize_model_and_provider(self) -> "AgentConfig":
+        """Normalize single-string model/model_provider into one-item lists and
+        validate that, when both are lists, they have equal length so each
+        model has a matching provider for the fallback chain."""
+        if isinstance(self.model_provider, str):
+            self.model_provider = [self.model_provider]
+        if isinstance(self.model, str):
+            self.model = [self.model]
+        if len(self.model_provider) != len(self.model):
+            raise ValueError(
+                "model_provider and model must have the same length when both "
+                f"are lists (got {len(self.model_provider)} providers and "
+                f"{len(self.model)} models)."
+            )
+        return self
 
     def get_system_prompt(self) -> str:
         return self.system_prompt_path.read_text(encoding="utf-8")

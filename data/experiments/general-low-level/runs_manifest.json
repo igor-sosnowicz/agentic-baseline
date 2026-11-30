@@ -1,0 +1,16 @@
+{
+  "variant": "general-low-level",
+  "runs": [
+    {
+      "run_index": 0,
+      "run_id": "7adf3695-aea7-4e0f-881b-8a2e4c62cca4",
+      "output_dir": "/home/igor/agentic-baseline/data/experiments/general-low-level/run_7adf3695-aea7-4e0f-881b-8a2e4c62cca4",
+      "seed": 2910276254,
+      "base_seed": 20261202,
+      "config_hash": "0cc42390e6680bb4462c4f14b70b16d87c87d2f714b2864c043270c4d45771fb",
+      "status": "ok",
+      "error_type": null,
+      "error": null
+    }
+  ]
+}

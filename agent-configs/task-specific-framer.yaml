@@ -1,0 +1,12 @@
+name: task-specific-framer
+model_provider:
+  - openrouter
+  - google
+model:
+  - deepseek/deepseek-v4.1-flash-1017
+  - gemini-2.5-flash
+reasoning_effort: medium
+tools: []
+system_prompt_path: ./prompts/task-specific-framer.md
+agent_state: GeneralAgentState # A class name from `agentic_baseline.agent_states`.
+response_format: null
