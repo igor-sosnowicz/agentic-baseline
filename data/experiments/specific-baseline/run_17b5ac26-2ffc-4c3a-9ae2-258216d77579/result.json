@@ -1,0 +1,15 @@
+{
+  "experiment_id": "specific-baseline",
+  "run_id": "17b5ac26-2ffc-4c3a-9ae2-258216d77579",
+  "trace_id": "f33c7b95-34c0-40b1-90ca-ca01158937dc",
+  "instance_id": "default",
+  "variant": "specific-baseline",
+  "run_index": 0,
+  "seed": 1406815759,
+  "config_hash": "74d58d65e06884e26b59090235d63f927edc97a9dda9c661bc4291eda6ba901f",
+  "task": "Find counterarguments matching arguments in the reference text",
+  "answer": "Report saved (`85b4d57b-ff3b-4dd4-91fb-74769f62de33`).\n\n**What I did**\n\n- **Retrieval:** 7 distinct single-concept queries (`religion`, `science`, `morality`, `fear`, `cruelty`, `ethics`, `church`, `meaning`, `violence`, `God`). The corpus contains 4 documents; all were read in full.\n- **Reference text:** `000.txt` (Russell, *Why I Am Not a Christian* excerpt) — three linked arguments: A1 religion rests on fear; A2 fear is the parent of cruelty, so religion and cruelty go hand in hand; A3 science can overcome that fear and replace \"allies in the sky\" with human effort.\n\n**Counterarguments found**\n\n| Counterargument | Targets | Type | Style match |\n|---|---|---|---|\n| A6 (`syn_07.txt`): religion does not *inherently* produce cruelty — it has also inspired charity, forgiveness and peaceful movements | A2 (cruelty indictment) | `counterargues` (0.85) | Partial — both morally framed and assertive, but A6 is concessive/corrective vs. A2's accusatory indictment |\n| A5 (`syn_06.txt`): science cannot answer philosophical/ethical questions; religion and science are complementary | A3 (science as remedy) | `counterargues` (0.70) + `qualifies` (0.60) | Mismatched — A3 triumphalist/prescriptive vs. A5 conciliatory/hedged |\n\n**Non-counterargument noted:** `syn_01.txt` (A4) restates the fear-origin thesis in clinical language and is recorded as `supports` A1, not as disagreement — topical overlap was deliberately not treated as conflict. A2 → A1 `supports` and A6 → A1 `related_to` complete the graph.",
+  "status": "ok",
+  "report_id": "85b4d57b-ff3b-4dd4-91fb-74769f62de33",
+  "report_path": "/home/igor/agentic-baseline/data/reports/85b4d57b-ff3b-4dd4-91fb-74769f62de33.json"
+}

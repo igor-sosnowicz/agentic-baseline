@@ -1,0 +1,13 @@
+{
+  "experiment_id": "general-baseline",
+  "run_id": "36cdd998-aa7d-4370-b7aa-d9df73e6dd0a",
+  "trace_id": "3303a1d3-f5f7-4bdb-9cf9-c2fb5b06c2d2",
+  "instance_id": "default",
+  "variant": "general-baseline",
+  "run_index": 0,
+  "seed": 1347878564,
+  "config_hash": "a95e183bdb5f6003f8945ce95334f98147fd6bbb8b7160fdfa00cebf56d5bc24",
+  "task": "Find counterarguments matching arguments in the reference text",
+  "answer": null,
+  "status": "ok"
+}

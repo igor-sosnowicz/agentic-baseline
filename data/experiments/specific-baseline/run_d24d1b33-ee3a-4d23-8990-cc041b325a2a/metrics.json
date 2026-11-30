@@ -1,0 +1,15 @@
+{
+  "run_id": "d24d1b33-ee3a-4d23-8990-cc041b325a2a",
+  "trace_id": "cf510fba-3522-4da5-be18-3a664e4698b8",
+  "instance_id": "default",
+  "variant": "specific-baseline",
+  "run_index": 1,
+  "seed": 1086265150,
+  "config_hash": "347568b179c3bda74a922c636f111d8e020842056604f1efc10e9a513f8c6f04",
+  "status": "error",
+  "error_type": "StructuredOutputValidationError",
+  "error": "Failed to parse structured output for tool 'Report': Failed to parse data to Report: 1 validation error for Report\n  Value error, A report must contain at least one finding or argument. [type=value_error, input_value={'title': 'Explore corpus...ons': [], 'sources': []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error.",
+  "agent_build_duration_ms": 21.749283,
+  "agent_execution_duration_ms": null,
+  "total_duration_ms": 5623.544405
+}

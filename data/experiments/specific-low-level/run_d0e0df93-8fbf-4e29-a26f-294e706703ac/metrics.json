@@ -1,0 +1,15 @@
+{
+  "run_id": "d0e0df93-8fbf-4e29-a26f-294e706703ac",
+  "trace_id": "ed36492c-c351-4c49-89f8-05e50bcb962f",
+  "instance_id": "default",
+  "variant": "specific-low-level",
+  "run_index": 0,
+  "seed": 2529122495,
+  "config_hash": "1a717f36d209153e56b92d2082e360adb03cdf7721202a00d714146291612b5a",
+  "status": "error",
+  "error_type": "KeyError",
+  "error": "'task-specific-argument-finder'",
+  "agent_build_duration_ms": null,
+  "agent_execution_duration_ms": null,
+  "total_duration_ms": 138.096992
+}

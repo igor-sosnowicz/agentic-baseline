@@ -1,0 +1,165 @@
+{
+  "task": "Find counterarguments matching arguments in the reference text",
+  "instance_id": "default",
+  "base_seed": null,
+  "num_runs": 2,
+  "variants": {
+    "general-baseline": {
+      "variant": "general-baseline",
+      "config_hash": "a22e831e455f64afddc78816b698aac8fddb2e2ce6765ef6b84b10ab3eee93d5",
+      "experiment_name": "",
+      "succeeded": 2,
+      "failed": 0,
+      "num_runs": 2,
+      "metrics": {
+        "total_duration_ms": {
+          "count": 2,
+          "mean": 31174.2507795,
+          "std": 7170.94824489072,
+          "min": 26103.624648,
+          "max": 36244.876911
+        },
+        "agent_execution_duration_ms": {
+          "count": 2,
+          "mean": 31102.3640735,
+          "std": 7144.9160988418425,
+          "min": 26050.145449,
+          "max": 36154.582698
+        },
+        "model_calls": {
+          "count": 2,
+          "mean": 10.0,
+          "std": 1.4142135623730951,
+          "min": 9.0,
+          "max": 11.0
+        },
+        "tool_calls": {
+          "count": 2,
+          "mean": 24.0,
+          "std": 2.8284271247461903,
+          "min": 22.0,
+          "max": 26.0
+        },
+        "input_tokens": {
+          "count": 2,
+          "mean": 48382.0,
+          "std": 7807.873077861857,
+          "min": 42861.0,
+          "max": 53903.0
+        },
+        "output_tokens": {
+          "count": 2,
+          "mean": 5364.5,
+          "std": 215.667568261897,
+          "min": 5212.0,
+          "max": 5517.0
+        },
+        "cache_read_tokens": {
+          "count": 2,
+          "mean": 46144.0,
+          "std": 7331.283107342125,
+          "min": 40960.0,
+          "max": 51328.0
+        },
+        "reasoning_tokens": {
+          "count": 2,
+          "mean": 1363.0,
+          "std": 175.36248173426378,
+          "min": 1239.0,
+          "max": 1487.0
+        },
+        "total_cost_usd": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "success_rate": 1.0,
+      "failure_rate": 0.0
+    },
+    "specific-baseline": {
+      "variant": "specific-baseline",
+      "config_hash": "74d58d65e06884e26b59090235d63f927edc97a9dda9c661bc4291eda6ba901f",
+      "experiment_name": "",
+      "succeeded": 2,
+      "failed": 0,
+      "num_runs": 2,
+      "metrics": {
+        "total_duration_ms": {
+          "count": 2,
+          "mean": 26669.557227999998,
+          "std": 1926.2162451821657,
+          "min": 25307.516659,
+          "max": 28031.597797
+        },
+        "agent_execution_duration_ms": {
+          "count": 2,
+          "mean": 26613.6876945,
+          "std": 1931.8479299657836,
+          "min": 25247.664923,
+          "max": 27979.710466
+        },
+        "model_calls": {
+          "count": 2,
+          "mean": 7.0,
+          "std": 0.0,
+          "min": 7.0,
+          "max": 7.0
+        },
+        "tool_calls": {
+          "count": 2,
+          "mean": 16.5,
+          "std": 0.7071067811865476,
+          "min": 16.0,
+          "max": 17.0
+        },
+        "input_tokens": {
+          "count": 2,
+          "mean": 41991.5,
+          "std": 818.1225458328355,
+          "min": 41413.0,
+          "max": 42570.0
+        },
+        "output_tokens": {
+          "count": 2,
+          "mean": 5925.0,
+          "std": 659.0235200658623,
+          "min": 5459.0,
+          "max": 6391.0
+        },
+        "cache_read_tokens": {
+          "count": 2,
+          "mean": 40640.0,
+          "std": 814.5870119269027,
+          "min": 40064.0,
+          "max": 41216.0
+        },
+        "reasoning_tokens": {
+          "count": 2,
+          "mean": 2275.0,
+          "std": 475.1757569573599,
+          "min": 1939.0,
+          "max": 2611.0
+        },
+        "total_cost_usd": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "success_rate": 1.0,
+      "failure_rate": 0.0
+    }
+  },
+  "rankings": {
+    "by_cost": [],
+    "by_duration": [
+      "specific-baseline",
+      "general-baseline"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "run_id": "8cdf6727-2a07-45fb-ae41-b736d32e034e",
+  "trace_id": "38ff322a-bcf8-4e30-a3f4-fd213bd30915",
+  "instance_id": "default",
+  "variant": "general-baseline",
+  "run_index": 1,
+  "seed": 559128390,
+  "config_hash": "a95e183bdb5f6003f8945ce95334f98147fd6bbb8b7160fdfa00cebf56d5bc24",
+  "status": "error",
+  "error_type": "TooManyRequestsResponseError",
+  "error": "Rate limit exceeded: free-models-per-day-high-balance. ",
+  "agent_build_duration_ms": 18.283324,
+  "agent_execution_duration_ms": null,
+  "total_duration_ms": 268.038155
+}

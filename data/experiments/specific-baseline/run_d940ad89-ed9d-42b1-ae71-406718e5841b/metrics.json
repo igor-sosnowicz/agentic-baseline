@@ -1,0 +1,15 @@
+{
+  "run_id": "d940ad89-ed9d-42b1-ae71-406718e5841b",
+  "trace_id": "aa2a13ff-8998-43b9-8a83-a5eee8c49311",
+  "instance_id": "default",
+  "variant": "specific-baseline",
+  "run_index": 1,
+  "seed": 86372582,
+  "config_hash": "ff5bed6cf40dc5f05117e27c562c7e44e85a13612c6de16dc46a01b3bc6d5e20",
+  "status": "error",
+  "error_type": "StructuredOutputValidationError",
+  "error": "Failed to parse structured output for tool 'Report': Failed to parse data to Report: 1 validation error for Report\n  Value error, A report must contain at least one finding or argument. [type=value_error, input_value={'title': 'Searching for ...ons': [], 'sources': []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error.",
+  "agent_build_duration_ms": 43.190942,
+  "agent_execution_duration_ms": null,
+  "total_duration_ms": 6322.889176
+}

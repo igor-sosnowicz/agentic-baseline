@@ -1,0 +1,465 @@
+{
+  "task": "Find counterarguments matching arguments in the reference text",
+  "instance_id": "default",
+  "base_seed": null,
+  "num_runs": 1,
+  "variants": {
+    "general-baseline": {
+      "variant": "general-baseline",
+      "config_hash": "a22e831e455f64afddc78816b698aac8fddb2e2ce6765ef6b84b10ab3eee93d5",
+      "experiment_name": "",
+      "succeeded": 1,
+      "failed": 0,
+      "num_runs": 1,
+      "metrics": {
+        "total_duration_ms": {
+          "count": 1,
+          "mean": 35393.169721,
+          "std": null,
+          "min": 35393.169721,
+          "max": 35393.169721
+        },
+        "agent_execution_duration_ms": {
+          "count": 1,
+          "mean": 35301.272737,
+          "std": null,
+          "min": 35301.272737,
+          "max": 35301.272737
+        },
+        "model_calls": {
+          "count": 1,
+          "mean": 10.0,
+          "std": null,
+          "min": 10.0,
+          "max": 10.0
+        },
+        "tool_calls": {
+          "count": 1,
+          "mean": 22.0,
+          "std": null,
+          "min": 22.0,
+          "max": 22.0
+        },
+        "input_tokens": {
+          "count": 1,
+          "mean": 49696.0,
+          "std": null,
+          "min": 49696.0,
+          "max": 49696.0
+        },
+        "output_tokens": {
+          "count": 1,
+          "mean": 5983.0,
+          "std": null,
+          "min": 5983.0,
+          "max": 5983.0
+        },
+        "cache_read_tokens": {
+          "count": 1,
+          "mean": 47616.0,
+          "std": null,
+          "min": 47616.0,
+          "max": 47616.0
+        },
+        "reasoning_tokens": {
+          "count": 1,
+          "mean": 2070.0,
+          "std": null,
+          "min": 2070.0,
+          "max": 2070.0
+        },
+        "total_cost_usd": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "success_rate": 1.0,
+      "failure_rate": 0.0
+    },
+    "specific-baseline": {
+      "variant": "specific-baseline",
+      "config_hash": "74d58d65e06884e26b59090235d63f927edc97a9dda9c661bc4291eda6ba901f",
+      "experiment_name": "",
+      "succeeded": 1,
+      "failed": 0,
+      "num_runs": 1,
+      "metrics": {
+        "total_duration_ms": {
+          "count": 1,
+          "mean": 24451.124324,
+          "std": null,
+          "min": 24451.124324,
+          "max": 24451.124324
+        },
+        "agent_execution_duration_ms": {
+          "count": 1,
+          "mean": 24385.140518,
+          "std": null,
+          "min": 24385.140518,
+          "max": 24385.140518
+        },
+        "model_calls": {
+          "count": 1,
+          "mean": 7.0,
+          "std": null,
+          "min": 7.0,
+          "max": 7.0
+        },
+        "tool_calls": {
+          "count": 1,
+          "mean": 14.0,
+          "std": null,
+          "min": 14.0,
+          "max": 14.0
+        },
+        "input_tokens": {
+          "count": 1,
+          "mean": 40466.0,
+          "std": null,
+          "min": 40466.0,
+          "max": 40466.0
+        },
+        "output_tokens": {
+          "count": 1,
+          "mean": 4896.0,
+          "std": null,
+          "min": 4896.0,
+          "max": 4896.0
+        },
+        "cache_read_tokens": {
+          "count": 1,
+          "mean": 39168.0,
+          "std": null,
+          "min": 39168.0,
+          "max": 39168.0
+        },
+        "reasoning_tokens": {
+          "count": 1,
+          "mean": 1628.0,
+          "std": null,
+          "min": 1628.0,
+          "max": 1628.0
+        },
+        "total_cost_usd": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "success_rate": 1.0,
+      "failure_rate": 0.0
+    },
+    "general-high-level": {
+      "variant": "general-high-level",
+      "config_hash": "",
+      "experiment_name": "",
+      "succeeded": 0,
+      "failed": 1,
+      "num_runs": 1,
+      "metrics": {
+        "total_duration_ms": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "agent_execution_duration_ms": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "model_calls": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "tool_calls": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "input_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "output_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "cache_read_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "reasoning_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "total_cost_usd": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "success_rate": 0.0,
+      "failure_rate": 1.0
+    },
+    "specific-high-level": {
+      "variant": "specific-high-level",
+      "config_hash": "",
+      "experiment_name": "",
+      "succeeded": 0,
+      "failed": 1,
+      "num_runs": 1,
+      "metrics": {
+        "total_duration_ms": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "agent_execution_duration_ms": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "model_calls": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "tool_calls": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "input_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "output_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "cache_read_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "reasoning_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "total_cost_usd": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "success_rate": 0.0,
+      "failure_rate": 1.0
+    },
+    "general-low-level": {
+      "variant": "general-low-level",
+      "config_hash": "",
+      "experiment_name": "",
+      "succeeded": 0,
+      "failed": 1,
+      "num_runs": 1,
+      "metrics": {
+        "total_duration_ms": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "agent_execution_duration_ms": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "model_calls": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "tool_calls": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "input_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "output_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "cache_read_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "reasoning_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "total_cost_usd": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "success_rate": 0.0,
+      "failure_rate": 1.0
+    },
+    "specific-low-level": {
+      "variant": "specific-low-level",
+      "config_hash": "",
+      "experiment_name": "",
+      "succeeded": 0,
+      "failed": 1,
+      "num_runs": 1,
+      "metrics": {
+        "total_duration_ms": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "agent_execution_duration_ms": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "model_calls": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "tool_calls": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "input_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "output_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "cache_read_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "reasoning_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "total_cost_usd": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "success_rate": 0.0,
+      "failure_rate": 1.0
+    }
+  },
+  "rankings": {
+    "by_cost": [],
+    "by_duration": [
+      "specific-baseline",
+      "general-baseline"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+name: general-purpose-claim-finder
+model_provider:
+  - openrouter
+  - google
+model:
+  - deepseek/deepseek-v4.1-flash-1017
+  - gemini-2.5-flash
+reasoning_effort: medium
+tools:
+  - search_documents
+  - read_document
+system_prompt_path: ./prompts/general-purpose-claim-finder.md
+agent_state: GeneralAgentState # A class name from `agentic_baseline.agent_states`.

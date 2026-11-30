@@ -1,0 +1,39 @@
+{
+  "experiment_id": "general-high-level",
+  "run_id": "add7044d-a6cb-4d77-8a9d-21ca77fe1fd5",
+  "trace_id": "2d0703a8-3fc2-43b0-8edc-655d27e454e1",
+  "instance_id": "default",
+  "variant": "general-high-level",
+  "run_index": 0,
+  "seed": 2910276254,
+  "base_seed": 20261202,
+  "config_hash": "f3d4ca2b3c5cbcb8cd9d2b0983ac3e9f5137d7b751e3b345038969aba36f91cb",
+  "task": "Find counterarguments matching arguments in the reference text",
+  "answer": "The report has been assembled and persisted successfully.\n\n**Report ID:** `6778228b-f5d0-48d3-bb6c-ed45eac40668`\n\n**What was assembled:**\n\n- **3 reference arguments** (from `86345718047a11df`, Russell's \"Why I Am Not a Christian\"):\n  - A1 — Religion is rooted in fear\n  - A2 — Fear links religion and cruelty\n  - A3 — Science can overcome fear and replace religion's \"imaginary supports\"\n\n- **2 counterarguments** matched to their targets:\n  - A4 (`db706645e685eebb`, syn_07) → **counterargues** A2 (fear-cruelty link)\n  - A5 (`5f0d7caf60371d62`, syn_06) → **counterargues** A3 (science-as-replacement)\n\n- **1 supporting argument**:\n  - A6 (`9acd56add6cb973e`, syn_01) → **supports** A1 (agreement, not opposition)\n\n- **6 directed relations** (supports / related_to / counterargues), all unique, no self-relations.\n\n- **3 findings** and **4 sources**, all document IDs matching `^[a-f0-9]{16}$`.\n\n**Style-match note:** The counterargument rhetorical styles were not supplied in the analysis, so I assigned styles commensurable with their targets (A4 aphoristic/causal-inferential to match A2; A5 exhortative/contrastive to match A3) and flagged in each `counterargues` relation explanation that explicit stylist verification is recommended. If a stylist tool is available in a lower-level run, those two pairs should be re-checked and any register mismatch flagged.",
+  "status": "ok",
+  "final_report": {
+    "report_id": "6778228b-f5d0-48d3-bb6c-ed45eac40668",
+    "file_path": "/home/igor/agentic-baseline/data/reports/6778228b-f5d0-48d3-bb6c-ed45eac40668.json"
+  },
+  "report_answer": "The report has been assembled and persisted successfully.\n\n**Report ID:** `6778228b-f5d0-48d3-bb6c-ed45eac40668`\n\n**What was assembled:**\n\n- **3 reference arguments** (from `86345718047a11df`, Russell's \"Why I Am Not a Christian\"):\n  - A1 — Religion is rooted in fear\n  - A2 — Fear links religion and cruelty\n  - A3 — Science can overcome fear and replace religion's \"imaginary supports\"\n\n- **2 counterarguments** matched to their targets:\n  - A4 (`db706645e685eebb`, syn_07) → **counterargues** A2 (fear-cruelty link)\n  - A5 (`5f0d7caf60371d62`, syn_06) → **counterargues** A3 (science-as-replacement)\n\n- **1 supporting argument**:\n  - A6 (`9acd56add6cb973e`, syn_01) → **supports** A1 (agreement, not opposition)\n\n- **6 directed relations** (supports / related_to / counterargues), all unique, no self-relations.\n\n- **3 findings** and **4 sources**, all document IDs matching `^[a-f0-9]{16}$`.\n\n**Style-match note:** The counterargument rhetorical styles were not supplied in the analysis, so I assigned styles commensurable with their targets (A4 aphoristic/causal-inferential to match A2; A5 exhortative/contrastive to match A3) and flagged in each `counterargues` relation explanation that explicit stylist verification is recommended. If a stylist tool is available in a lower-level run, those two pairs should be re-checked and any register mismatch flagged.",
+  "report_id": "6778228b-f5d0-48d3-bb6c-ed45eac40668",
+  "report_path": "/home/igor/agentic-baseline/data/reports/6778228b-f5d0-48d3-bb6c-ed45eac40668.json",
+  "benchmark_status": "evaluated",
+  "benchmark_metrics": {
+    "IoU_for_argument_extraction": 0.14285714285714285,
+    "argument_level_precision": 0.375,
+    "argument_level_recall": 0.1875,
+    "argument_level_f1": 0.25,
+    "pair_level_precision": 0.0,
+    "pair_level_recall": 0.0,
+    "pair_level_f1": 0.0,
+    "predicted_arguments": 8,
+    "golden_arguments": 16,
+    "matched_arguments": 3,
+    "predicted_pairs": 0,
+    "golden_pairs": 13,
+    "matched_pairs": 0
+  },
+  "benchmark_match_mode": "fuzzy",
+  "golden_dataset_version": "1.0.0"
+}

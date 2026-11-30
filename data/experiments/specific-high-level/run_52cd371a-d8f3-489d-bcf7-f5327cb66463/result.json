@@ -1,0 +1,19 @@
+{
+  "experiment_id": "specific-high-level",
+  "run_id": "52cd371a-d8f3-489d-bcf7-f5327cb66463",
+  "trace_id": "6d3ae193-4905-43dc-a6ed-91b55543f7e2",
+  "instance_id": "default",
+  "variant": "specific-high-level",
+  "run_index": 0,
+  "seed": 1319708300,
+  "config_hash": "ff0339d260654b81d878e44d347962d20ae5444b91302a7ab9a5b892463ef805",
+  "task": "Find counterarguments matching arguments in the reference text",
+  "answer": "Report saved (`3114a2ec-34bc-4676-b605-00883e26f763`).\n\n**What was assembled**\n\n- **Sources (4):** `86345718047a11df` (000.txt, Russell reference), `db706645e685eebb` (syn_06), `5f0d7caf60371d62` (syn_07), `9acd56add6cb973e` (syn_01).\n- **Arguments (6):** A1 fear theory, A2 religion→cruelty, A3 science-as-replacement (all from the reference, polemical/assertive); A4 anti-cruelty rebuttal (concessive/analytical); A5 science-limits rebuttal (conciliatory/academic); A6 fear-based naturalistic restatement (explanatory/neutral).\n- **Relations (4):**\n  - A4 **counterargues** A2 — genuine conflict, style mismatch flagged (concessive vs. polemical).\n  - A5 **counterargues** A3 — genuine conflict, style mismatch flagged (conciliatory vs. assertive).\n  - A6 **supports** A1 — restatement, not opposition; correctly excluded from counterargument pairing.\n  - A4 **related_to** A1 — topical only.\n- **Findings (4):** corpus composition; two genuine counterarguments plus one supporting restatement; no counterargument exists to the fear theory; systematic style mismatch across both counterargument pairs.\n\nDeduplication preserved the distinct positions (the two rebuttals target different reference claims and are not merged), and every `source_ids` entry resolves to a declared source.",
+  "status": "ok",
+  "final_report": {
+    "report_id": "3114a2ec-34bc-4676-b605-00883e26f763",
+    "file_path": "/home/igor/agentic-baseline/data/reports/3114a2ec-34bc-4676-b605-00883e26f763.json"
+  },
+  "report_id": "3114a2ec-34bc-4676-b605-00883e26f763",
+  "report_path": "/home/igor/agentic-baseline/data/reports/3114a2ec-34bc-4676-b605-00883e26f763.json"
+}

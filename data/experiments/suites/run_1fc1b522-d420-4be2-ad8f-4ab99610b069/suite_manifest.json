@@ -1,0 +1,237 @@
+{
+  "suite_id": "1fc1b522-d420-4be2-ad8f-4ab99610b069",
+  "suite_dir": "/home/igor/agentic-baseline/data/experiments/suites/run_1fc1b522-d420-4be2-ad8f-4ab99610b069",
+  "task": "Find counterarguments matching arguments in the reference text",
+  "instance_id": "default",
+  "base_seed": null,
+  "num_runs": 2,
+  "variants": [
+    {
+      "variant": "general-baseline",
+      "config_hash": "a22e831e455f64afddc78816b698aac8fddb2e2ce6765ef6b84b10ab3eee93d5",
+      "experiment_name": "baseline",
+      "succeeded": 2,
+      "failed": 0,
+      "runs": [
+        {
+          "run_index": 0,
+          "run_id": "9d1537b1-75c9-4109-af5b-e5a3698913bd",
+          "output_dir": "/home/igor/agentic-baseline/data/experiments/general-baseline/run_9d1537b1-75c9-4109-af5b-e5a3698913bd",
+          "seed": 850139796,
+          "config_hash": "a22e831e455f64afddc78816b698aac8fddb2e2ce6765ef6b84b10ab3eee93d5",
+          "status": "ok",
+          "error_type": null,
+          "error": null,
+          "duration_ms": 29248.668633
+        },
+        {
+          "run_index": 1,
+          "run_id": "f5959dbb-b4d0-4188-9bfe-f64fdd80c7b2",
+          "output_dir": "/home/igor/agentic-baseline/data/experiments/general-baseline/run_f5959dbb-b4d0-4188-9bfe-f64fdd80c7b2",
+          "seed": 4150680350,
+          "config_hash": "a22e831e455f64afddc78816b698aac8fddb2e2ce6765ef6b84b10ab3eee93d5",
+          "status": "ok",
+          "error_type": null,
+          "error": null,
+          "duration_ms": 29287.601242
+        }
+      ]
+    },
+    {
+      "variant": "specific-baseline",
+      "config_hash": "74d58d65e06884e26b59090235d63f927edc97a9dda9c661bc4291eda6ba901f",
+      "experiment_name": "baseline",
+      "succeeded": 2,
+      "failed": 0,
+      "runs": [
+        {
+          "run_index": 0,
+          "run_id": "07c36896-9938-47a7-8c67-fb799f5cf0fb",
+          "output_dir": "/home/igor/agentic-baseline/data/experiments/specific-baseline/run_07c36896-9938-47a7-8c67-fb799f5cf0fb",
+          "seed": 4027165379,
+          "config_hash": "74d58d65e06884e26b59090235d63f927edc97a9dda9c661bc4291eda6ba901f",
+          "status": "ok",
+          "error_type": null,
+          "error": null,
+          "duration_ms": 26303.953044
+        },
+        {
+          "run_index": 1,
+          "run_id": "452da418-113f-45b1-bb61-b78e4dc5dfca",
+          "output_dir": "/home/igor/agentic-baseline/data/experiments/specific-baseline/run_452da418-113f-45b1-bb61-b78e4dc5dfca",
+          "seed": 1557446569,
+          "config_hash": "74d58d65e06884e26b59090235d63f927edc97a9dda9c661bc4291eda6ba901f",
+          "status": "ok",
+          "error_type": null,
+          "error": null,
+          "duration_ms": 24243.87957
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "task": "Find counterarguments matching arguments in the reference text",
+    "instance_id": "default",
+    "base_seed": null,
+    "num_runs": 2,
+    "variants": {
+      "general-baseline": {
+        "variant": "general-baseline",
+        "config_hash": "a22e831e455f64afddc78816b698aac8fddb2e2ce6765ef6b84b10ab3eee93d5",
+        "experiment_name": "",
+        "succeeded": 2,
+        "failed": 0,
+        "num_runs": 2,
+        "metrics": {
+          "total_duration_ms": {
+            "count": 2,
+            "mean": 29268.1349375,
+            "std": 27.52951183318406,
+            "min": 29248.668633,
+            "max": 29287.601242
+          },
+          "agent_execution_duration_ms": {
+            "count": 2,
+            "mean": 29195.478311,
+            "std": 57.13384608221004,
+            "min": 29155.078581,
+            "max": 29235.878041
+          },
+          "model_calls": {
+            "count": 2,
+            "mean": 11.5,
+            "std": 0.7071067811865476,
+            "min": 11.0,
+            "max": 12.0
+          },
+          "tool_calls": {
+            "count": 2,
+            "mean": 25.5,
+            "std": 0.7071067811865476,
+            "min": 25.0,
+            "max": 26.0
+          },
+          "input_tokens": {
+            "count": 2,
+            "mean": 55985.0,
+            "std": 5135.009444976708,
+            "min": 52354.0,
+            "max": 59616.0
+          },
+          "output_tokens": {
+            "count": 2,
+            "mean": 5160.5,
+            "std": 207.18228688765842,
+            "min": 5014.0,
+            "max": 5307.0
+          },
+          "cache_read_tokens": {
+            "count": 2,
+            "mean": 53632.0,
+            "std": 5068.541407545173,
+            "min": 50048.0,
+            "max": 57216.0
+          },
+          "reasoning_tokens": {
+            "count": 2,
+            "mean": 1017.0,
+            "std": 134.35028842544403,
+            "min": 922.0,
+            "max": 1112.0
+          },
+          "total_cost_usd": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          }
+        },
+        "success_rate": 1.0,
+        "failure_rate": 0.0
+      },
+      "specific-baseline": {
+        "variant": "specific-baseline",
+        "config_hash": "74d58d65e06884e26b59090235d63f927edc97a9dda9c661bc4291eda6ba901f",
+        "experiment_name": "",
+        "succeeded": 2,
+        "failed": 0,
+        "num_runs": 2,
+        "metrics": {
+          "total_duration_ms": {
+            "count": 2,
+            "mean": 25273.916307,
+            "std": 1456.6919232079292,
+            "min": 24243.87957,
+            "max": 26303.953044
+          },
+          "agent_execution_duration_ms": {
+            "count": 2,
+            "mean": 25220.024501,
+            "std": 1447.6283119252807,
+            "min": 24196.396705,
+            "max": 26243.652297
+          },
+          "model_calls": {
+            "count": 2,
+            "mean": 6.0,
+            "std": 0.0,
+            "min": 6.0,
+            "max": 6.0
+          },
+          "tool_calls": {
+            "count": 2,
+            "mean": 15.0,
+            "std": 0.0,
+            "min": 15.0,
+            "max": 15.0
+          },
+          "input_tokens": {
+            "count": 2,
+            "mean": 34472.5,
+            "std": 272.2361107568208,
+            "min": 34280.0,
+            "max": 34665.0
+          },
+          "output_tokens": {
+            "count": 2,
+            "mean": 5239.5,
+            "std": 301.9345955666558,
+            "min": 5026.0,
+            "max": 5453.0
+          },
+          "cache_read_tokens": {
+            "count": 2,
+            "mean": 33536.0,
+            "std": 0.0,
+            "min": 33536.0,
+            "max": 33536.0
+          },
+          "reasoning_tokens": {
+            "count": 2,
+            "mean": 1645.5,
+            "std": 374.05948724768365,
+            "min": 1381.0,
+            "max": 1910.0
+          },
+          "total_cost_usd": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          }
+        },
+        "success_rate": 1.0,
+        "failure_rate": 0.0
+      }
+    },
+    "rankings": {
+      "by_cost": [],
+      "by_duration": [
+        "specific-baseline",
+        "general-baseline"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1022 @@
+{
+  "task": "Find counterarguments matching arguments in the reference text",
+  "instance_id": "default",
+  "base_seed": 20261130,
+  "num_runs": 1,
+  "variants": {
+    "general-baseline": {
+      "variant": "general-baseline",
+      "config_hash": "a22e831e455f64afddc78816b698aac8fddb2e2ce6765ef6b84b10ab3eee93d5",
+      "experiment_name": "baseline",
+      "succeeded": 1,
+      "failed": 0,
+      "num_runs": 1,
+      "metrics": {
+        "total_duration_ms": {
+          "count": 1,
+          "mean": 29763.728548,
+          "std": null,
+          "min": 29763.728548,
+          "max": 29763.728548
+        },
+        "agent_execution_duration_ms": {
+          "count": 1,
+          "mean": 29718.779517,
+          "std": null,
+          "min": 29718.779517,
+          "max": 29718.779517
+        },
+        "model_calls": {
+          "count": 1,
+          "mean": 10.0,
+          "std": null,
+          "min": 10.0,
+          "max": 10.0
+        },
+        "tool_calls": {
+          "count": 1,
+          "mean": 23.0,
+          "std": null,
+          "min": 23.0,
+          "max": 23.0
+        },
+        "input_tokens": {
+          "count": 1,
+          "mean": 47494.0,
+          "std": null,
+          "min": 47494.0,
+          "max": 47494.0
+        },
+        "output_tokens": {
+          "count": 1,
+          "mean": 5225.0,
+          "std": null,
+          "min": 5225.0,
+          "max": 5225.0
+        },
+        "cache_read_tokens": {
+          "count": 1,
+          "mean": 44928.0,
+          "std": null,
+          "min": 44928.0,
+          "max": 44928.0
+        },
+        "reasoning_tokens": {
+          "count": 1,
+          "mean": 1072.0,
+          "std": null,
+          "min": 1072.0,
+          "max": 1072.0
+        },
+        "total_cost_usd": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "IoU_for_argument_extraction": {
+          "count": 1,
+          "mean": 0.391304347826087,
+          "std": null,
+          "min": 0.391304347826087,
+          "max": 0.391304347826087
+        },
+        "argument_level_precision": {
+          "count": 1,
+          "mean": 0.5625,
+          "std": null,
+          "min": 0.5625,
+          "max": 0.5625
+        },
+        "argument_level_recall": {
+          "count": 1,
+          "mean": 0.5625,
+          "std": null,
+          "min": 0.5625,
+          "max": 0.5625
+        },
+        "argument_level_f1": {
+          "count": 1,
+          "mean": 0.5625,
+          "std": null,
+          "min": 0.5625,
+          "max": 0.5625
+        },
+        "pair_level_precision": {
+          "count": 1,
+          "mean": 0.0,
+          "std": null,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "pair_level_recall": {
+          "count": 1,
+          "mean": 0.0,
+          "std": null,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "pair_level_f1": {
+          "count": 1,
+          "mean": 0.0,
+          "std": null,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "predicted_arguments": {
+          "count": 1,
+          "mean": 16.0,
+          "std": null,
+          "min": 16.0,
+          "max": 16.0
+        },
+        "golden_arguments": {
+          "count": 1,
+          "mean": 16.0,
+          "std": null,
+          "min": 16.0,
+          "max": 16.0
+        },
+        "matched_arguments": {
+          "count": 1,
+          "mean": 9.0,
+          "std": null,
+          "min": 9.0,
+          "max": 9.0
+        },
+        "predicted_pairs": {
+          "count": 1,
+          "mean": 13.0,
+          "std": null,
+          "min": 13.0,
+          "max": 13.0
+        },
+        "golden_pairs": {
+          "count": 1,
+          "mean": 13.0,
+          "std": null,
+          "min": 13.0,
+          "max": 13.0
+        },
+        "matched_pairs": {
+          "count": 1,
+          "mean": 0.0,
+          "std": null,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "success_rate": 1.0,
+      "failure_rate": 0.0
+    },
+    "specific-baseline": {
+      "variant": "specific-baseline",
+      "config_hash": "74d58d65e06884e26b59090235d63f927edc97a9dda9c661bc4291eda6ba901f",
+      "experiment_name": "baseline",
+      "succeeded": 1,
+      "failed": 0,
+      "num_runs": 1,
+      "metrics": {
+        "total_duration_ms": {
+          "count": 1,
+          "mean": 24010.33858,
+          "std": null,
+          "min": 24010.33858,
+          "max": 24010.33858
+        },
+        "agent_execution_duration_ms": {
+          "count": 1,
+          "mean": 23991.576584,
+          "std": null,
+          "min": 23991.576584,
+          "max": 23991.576584
+        },
+        "model_calls": {
+          "count": 1,
+          "mean": 7.0,
+          "std": null,
+          "min": 7.0,
+          "max": 7.0
+        },
+        "tool_calls": {
+          "count": 1,
+          "mean": 17.0,
+          "std": null,
+          "min": 17.0,
+          "max": 17.0
+        },
+        "input_tokens": {
+          "count": 1,
+          "mean": 41826.0,
+          "std": null,
+          "min": 41826.0,
+          "max": 41826.0
+        },
+        "output_tokens": {
+          "count": 1,
+          "mean": 5626.0,
+          "std": null,
+          "min": 5626.0,
+          "max": 5626.0
+        },
+        "cache_read_tokens": {
+          "count": 1,
+          "mean": 40576.0,
+          "std": null,
+          "min": 40576.0,
+          "max": 40576.0
+        },
+        "reasoning_tokens": {
+          "count": 1,
+          "mean": 1869.0,
+          "std": null,
+          "min": 1869.0,
+          "max": 1869.0
+        },
+        "total_cost_usd": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "IoU_for_argument_extraction": {
+          "count": 1,
+          "mean": 0.4090909090909091,
+          "std": null,
+          "min": 0.4090909090909091,
+          "max": 0.4090909090909091
+        },
+        "argument_level_precision": {
+          "count": 1,
+          "mean": 0.6,
+          "std": null,
+          "min": 0.6,
+          "max": 0.6
+        },
+        "argument_level_recall": {
+          "count": 1,
+          "mean": 0.5625,
+          "std": null,
+          "min": 0.5625,
+          "max": 0.5625
+        },
+        "argument_level_f1": {
+          "count": 1,
+          "mean": 0.5806451612903225,
+          "std": null,
+          "min": 0.5806451612903225,
+          "max": 0.5806451612903225
+        },
+        "pair_level_precision": {
+          "count": 1,
+          "mean": 0.0,
+          "std": null,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "pair_level_recall": {
+          "count": 1,
+          "mean": 0.0,
+          "std": null,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "pair_level_f1": {
+          "count": 1,
+          "mean": 0.0,
+          "std": null,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "predicted_arguments": {
+          "count": 1,
+          "mean": 15.0,
+          "std": null,
+          "min": 15.0,
+          "max": 15.0
+        },
+        "golden_arguments": {
+          "count": 1,
+          "mean": 16.0,
+          "std": null,
+          "min": 16.0,
+          "max": 16.0
+        },
+        "matched_arguments": {
+          "count": 1,
+          "mean": 9.0,
+          "std": null,
+          "min": 9.0,
+          "max": 9.0
+        },
+        "predicted_pairs": {
+          "count": 1,
+          "mean": 17.0,
+          "std": null,
+          "min": 17.0,
+          "max": 17.0
+        },
+        "golden_pairs": {
+          "count": 1,
+          "mean": 13.0,
+          "std": null,
+          "min": 13.0,
+          "max": 13.0
+        },
+        "matched_pairs": {
+          "count": 1,
+          "mean": 0.0,
+          "std": null,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "success_rate": 1.0,
+      "failure_rate": 0.0
+    },
+    "general-high-level": {
+      "variant": "general-high-level",
+      "config_hash": "f3d4ca2b3c5cbcb8cd9d2b0983ac3e9f5137d7b751e3b345038969aba36f91cb",
+      "experiment_name": "high_level",
+      "succeeded": 0,
+      "failed": 1,
+      "num_runs": 1,
+      "metrics": {
+        "total_duration_ms": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "agent_execution_duration_ms": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "model_calls": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "tool_calls": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "input_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "output_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "cache_read_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "reasoning_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "total_cost_usd": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "IoU_for_argument_extraction": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "argument_level_precision": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "argument_level_recall": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "argument_level_f1": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "pair_level_precision": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "pair_level_recall": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "pair_level_f1": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "predicted_arguments": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "golden_arguments": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "matched_arguments": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "predicted_pairs": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "golden_pairs": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "matched_pairs": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "success_rate": 0.0,
+      "failure_rate": 1.0
+    },
+    "specific-high-level": {
+      "variant": "specific-high-level",
+      "config_hash": "bbf18a50d155e9e23d2e0c3733dbc2e97504eab12bbbff73ee47e1f18880ba52",
+      "experiment_name": "high_level",
+      "succeeded": 0,
+      "failed": 1,
+      "num_runs": 1,
+      "metrics": {
+        "total_duration_ms": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "agent_execution_duration_ms": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "model_calls": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "tool_calls": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "input_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "output_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "cache_read_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "reasoning_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "total_cost_usd": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "IoU_for_argument_extraction": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "argument_level_precision": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "argument_level_recall": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "argument_level_f1": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "pair_level_precision": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "pair_level_recall": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "pair_level_f1": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "predicted_arguments": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "golden_arguments": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "matched_arguments": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "predicted_pairs": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "golden_pairs": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "matched_pairs": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "success_rate": 0.0,
+      "failure_rate": 1.0
+    },
+    "general-low-level": {
+      "variant": "general-low-level",
+      "config_hash": "0cc42390e6680bb4462c4f14b70b16d87c87d2f714b2864c043270c4d45771fb",
+      "experiment_name": "low_level",
+      "succeeded": 0,
+      "failed": 1,
+      "num_runs": 1,
+      "metrics": {
+        "total_duration_ms": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "agent_execution_duration_ms": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "model_calls": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "tool_calls": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "input_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "output_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "cache_read_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "reasoning_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "total_cost_usd": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "IoU_for_argument_extraction": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "argument_level_precision": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "argument_level_recall": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "argument_level_f1": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "pair_level_precision": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "pair_level_recall": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "pair_level_f1": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "predicted_arguments": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "golden_arguments": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "matched_arguments": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "predicted_pairs": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "golden_pairs": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "matched_pairs": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "success_rate": 0.0,
+      "failure_rate": 1.0
+    },
+    "specific-low-level": {
+      "variant": "specific-low-level",
+      "config_hash": "79ad6bbc76aeee26b51205e64695abf8a71cbceb6c9c30e3b40117e13c8a206e",
+      "experiment_name": "low_level",
+      "succeeded": 0,
+      "failed": 1,
+      "num_runs": 1,
+      "metrics": {
+        "total_duration_ms": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "agent_execution_duration_ms": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "model_calls": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "tool_calls": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "input_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "output_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "cache_read_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "reasoning_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "total_cost_usd": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "IoU_for_argument_extraction": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "argument_level_precision": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "argument_level_recall": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "argument_level_f1": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "pair_level_precision": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "pair_level_recall": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "pair_level_f1": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "predicted_arguments": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "golden_arguments": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "matched_arguments": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "predicted_pairs": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "golden_pairs": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "matched_pairs": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "success_rate": 0.0,
+      "failure_rate": 1.0
+    }
+  },
+  "rankings": {
+    "by_cost": [],
+    "by_duration": [
+      "specific-baseline",
+      "general-baseline"
+    ],
+    "by_argument_level_f1": [
+      "specific-baseline",
+      "general-baseline"
+    ],
+    "by_pair_level_f1": [
+      "general-baseline",
+      "specific-baseline"
+    ]
+  },
+  "metric_match_mode": "fuzzy",
+  "golden_dataset_version": "1.0.0",
+  "golden_dataset_path": "/home/igor/agentic-baseline/data/golden_dataset/argument-annotations.json"
+}

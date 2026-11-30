@@ -1,0 +1,234 @@
+{
+  "suite_id": "e472fdc3-e86f-4dbc-bc66-c5dfd9623b72",
+  "suite_dir": "/home/igor/agentic-baseline/data/experiments/suites/run_e472fdc3-e86f-4dbc-bc66-c5dfd9623b72",
+  "task": "Find counterarguments matching arguments in the reference text",
+  "instance_id": "default",
+  "base_seed": null,
+  "num_runs": 2,
+  "variants": [
+    {
+      "variant": "general-baseline",
+      "config_hash": "",
+      "experiment_name": "baseline",
+      "succeeded": 0,
+      "failed": 2,
+      "runs": [
+        {
+          "run_index": 0,
+          "run_id": "",
+          "output_dir": "",
+          "seed": 1306762376,
+          "config_hash": "",
+          "status": "error",
+          "error_type": "TooManyRequestsResponseError",
+          "error": "Rate limit exceeded: free-models-per-day-high-balance. ",
+          "duration_ms": null
+        },
+        {
+          "run_index": 1,
+          "run_id": "",
+          "output_dir": "",
+          "seed": 559128390,
+          "config_hash": "",
+          "status": "error",
+          "error_type": "TooManyRequestsResponseError",
+          "error": "Rate limit exceeded: free-models-per-day-high-balance. ",
+          "duration_ms": null
+        }
+      ]
+    },
+    {
+      "variant": "specific-baseline",
+      "config_hash": "",
+      "experiment_name": "baseline",
+      "succeeded": 0,
+      "failed": 2,
+      "runs": [
+        {
+          "run_index": 0,
+          "run_id": "",
+          "output_dir": "",
+          "seed": 447141337,
+          "config_hash": "",
+          "status": "error",
+          "error_type": "TooManyRequestsResponseError",
+          "error": "Rate limit exceeded: free-models-per-day-high-balance. ",
+          "duration_ms": null
+        },
+        {
+          "run_index": 1,
+          "run_id": "",
+          "output_dir": "",
+          "seed": 3189854504,
+          "config_hash": "",
+          "status": "error",
+          "error_type": "TooManyRequestsResponseError",
+          "error": "Rate limit exceeded: free-models-per-day-high-balance. ",
+          "duration_ms": null
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "task": "Find counterarguments matching arguments in the reference text",
+    "instance_id": "default",
+    "base_seed": null,
+    "num_runs": 2,
+    "variants": {
+      "general-baseline": {
+        "variant": "general-baseline",
+        "config_hash": "",
+        "experiment_name": "",
+        "succeeded": 0,
+        "failed": 2,
+        "num_runs": 2,
+        "metrics": {
+          "total_duration_ms": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "agent_execution_duration_ms": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "model_calls": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "tool_calls": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "input_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "output_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "cache_read_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "reasoning_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "total_cost_usd": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          }
+        },
+        "success_rate": 0.0,
+        "failure_rate": 1.0
+      },
+      "specific-baseline": {
+        "variant": "specific-baseline",
+        "config_hash": "",
+        "experiment_name": "",
+        "succeeded": 0,
+        "failed": 2,
+        "num_runs": 2,
+        "metrics": {
+          "total_duration_ms": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "agent_execution_duration_ms": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "model_calls": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "tool_calls": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "input_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "output_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "cache_read_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "reasoning_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "total_cost_usd": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          }
+        },
+        "success_rate": 0.0,
+        "failure_rate": 1.0
+      }
+    },
+    "rankings": {
+      "by_cost": [],
+      "by_duration": []
+    }
+  }
+}

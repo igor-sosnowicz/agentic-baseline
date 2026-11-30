@@ -1,0 +1,15 @@
+{
+  "experiment_id": "specific-baseline",
+  "run_id": "1024347b-f72d-437c-861f-6a9ca914f818",
+  "trace_id": "f5100f97-0b4d-47f1-bf86-ab2002bda633",
+  "instance_id": "default",
+  "variant": "specific-baseline",
+  "run_index": 0,
+  "seed": 1420936013,
+  "config_hash": "74d58d65e06884e26b59090235d63f927edc97a9dda9c661bc4291eda6ba901f",
+  "task": "Find counterarguments matching arguments in the reference text",
+  "answer": "Report saved (`4577e861-a92b-4bdd-a23a-9f884341c58b`).\n\n**What I did**\n\n- **Retrieval:** 7 distinct single-concept queries (`religion`, `science`, `morality`, `fear`, `cruelty`, `ethics`, `violence`, `purpose`). Four documents were relevant; `015.txt` (charity) was read and discarded as off-topic.\n- **Reference text:** `000.txt` (Russell, \"Why I Am Not a Christian\" excerpt) — two claims: (A1) religion rests on fear and therefore goes hand-in-hand with cruelty; (A2) science can replace that fear with reliance on human effort.\n\n**Arguments extracted**\n\n| ID | Doc | Claim | Style |\n|---|---|---|---|\n| A1 | 000.txt | Religion is fear-based; fear is the parent of cruelty | Polemical, assertive causal explanation |\n| A2 | 000.txt | Science can overcome \"craven fear\" and replace \"allies in the sky\" | Exhortative, emancipatory advocacy |\n| A3 | syn_01 | Religion is a psychological response to insecurity, not objective truth | Analytical, neutral academic |\n| A4 | syn_06 | Science cannot answer ethical/philosophical questions; religion and science are complementary | Conciliatory, concessive |\n| A5 | syn_07 | Religion is not inherently cruel — it also inspires charity and peace | Assertive corrective rebuttal |\n\n**Counterarguments found**\n\n- **A5 → A1 (counterargues, 0.9):** directly rebuts the cruelty inference with a counter-example; well style-matched (both assertive/corrective).\n- **A4 → A2 (counterargues, 0.85):** denies that science can supply meaning and morality; **style mismatch noted** — conciliatory vs. exhortative.\n- **A3 → A1 (supports, 0.85):** corroborates the fear diagnosis in neutral terms rather than opposing it — deliberately *not* labelled a counterargument.\n- **A2 → A1 (supports, 0.7)** and **A3 ↔ A5 (related_to, 0.5)** for completeness.",
+  "status": "ok",
+  "report_id": "4577e861-a92b-4bdd-a23a-9f884341c58b",
+  "report_path": "/home/igor/agentic-baseline/data/reports/4577e861-a92b-4bdd-a23a-9f884341c58b.json"
+}

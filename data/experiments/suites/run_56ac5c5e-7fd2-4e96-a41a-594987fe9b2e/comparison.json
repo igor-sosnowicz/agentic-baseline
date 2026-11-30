@@ -1,0 +1,89 @@
+{
+  "task": "Find counterarguments matching arguments in the reference text",
+  "instance_id": "default",
+  "base_seed": null,
+  "num_runs": 1,
+  "variants": {
+    "specific-low-level": {
+      "variant": "specific-low-level",
+      "config_hash": "1a717f36d209153e56b92d2082e360adb03cdf7721202a00d714146291612b5a",
+      "experiment_name": "",
+      "succeeded": 1,
+      "failed": 0,
+      "num_runs": 1,
+      "metrics": {
+        "total_duration_ms": {
+          "count": 1,
+          "mean": 61743.766739,
+          "std": null,
+          "min": 61743.766739,
+          "max": 61743.766739
+        },
+        "agent_execution_duration_ms": {
+          "count": 1,
+          "mean": 61372.359987,
+          "std": null,
+          "min": 61372.359987,
+          "max": 61372.359987
+        },
+        "model_calls": {
+          "count": 1,
+          "mean": 11.0,
+          "std": null,
+          "min": 11.0,
+          "max": 11.0
+        },
+        "tool_calls": {
+          "count": 1,
+          "mean": 29.0,
+          "std": null,
+          "min": 29.0,
+          "max": 29.0
+        },
+        "input_tokens": {
+          "count": 1,
+          "mean": 38453.0,
+          "std": null,
+          "min": 38453.0,
+          "max": 38453.0
+        },
+        "output_tokens": {
+          "count": 1,
+          "mean": 12792.0,
+          "std": null,
+          "min": 12792.0,
+          "max": 12792.0
+        },
+        "cache_read_tokens": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "reasoning_tokens": {
+          "count": 1,
+          "mean": 7771.0,
+          "std": null,
+          "min": 7771.0,
+          "max": 7771.0
+        },
+        "total_cost_usd": {
+          "count": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        }
+      },
+      "success_rate": 1.0,
+      "failure_rate": 0.0
+    }
+  },
+  "rankings": {
+    "by_cost": [],
+    "by_duration": [
+      "specific-low-level"
+    ]
+  }
+}

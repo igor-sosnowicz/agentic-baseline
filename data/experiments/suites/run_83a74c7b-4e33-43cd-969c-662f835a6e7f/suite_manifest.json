@@ -1,0 +1,227 @@
+{
+  "suite_id": "83a74c7b-4e33-43cd-969c-662f835a6e7f",
+  "suite_dir": "/home/igor/agentic-baseline/data/experiments/suites/run_83a74c7b-4e33-43cd-969c-662f835a6e7f",
+  "task": "Find counterarguments matching arguments in the reference text",
+  "instance_id": "default",
+  "base_seed": 2957440889,
+  "num_runs": 1,
+  "metric_match_mode": "fuzzy",
+  "golden_dataset_path": "/home/igor/agentic-baseline/data/golden_dataset/argument-annotations.json",
+  "golden_dataset_version": "1.0.0",
+  "golden_dataset_available": true,
+  "golden_dataset_error": null,
+  "benchmark_metrics_available": true,
+  "evaluated_runs": 1,
+  "variants": [
+    {
+      "variant": "specific-baseline",
+      "config_hash": "74d58d65e06884e26b59090235d63f927edc97a9dda9c661bc4291eda6ba901f",
+      "experiment_name": "baseline",
+      "succeeded": 1,
+      "failed": 0,
+      "runs": [
+        {
+          "run_index": 0,
+          "run_id": "b5b3509e-a475-4c7f-94bf-80dfed16f954",
+          "output_dir": "/home/igor/agentic-baseline/data/experiments/specific-baseline/run_b5b3509e-a475-4c7f-94bf-80dfed16f954",
+          "seed": 1943683265,
+          "base_seed": 2957440889,
+          "config_hash": "74d58d65e06884e26b59090235d63f927edc97a9dda9c661bc4291eda6ba901f",
+          "status": "ok",
+          "error_type": null,
+          "error": null,
+          "duration_ms": 27858.878106
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "task": "Find counterarguments matching arguments in the reference text",
+    "instance_id": "default",
+    "base_seed": 2957440889,
+    "num_runs": 1,
+    "variants": {
+      "specific-baseline": {
+        "variant": "specific-baseline",
+        "config_hash": "74d58d65e06884e26b59090235d63f927edc97a9dda9c661bc4291eda6ba901f",
+        "experiment_name": "baseline",
+        "succeeded": 1,
+        "failed": 0,
+        "num_runs": 1,
+        "metrics": {
+          "total_duration_ms": {
+            "count": 1,
+            "mean": 27858.878106,
+            "std": null,
+            "min": 27858.878106,
+            "max": 27858.878106
+          },
+          "agent_execution_duration_ms": {
+            "count": 1,
+            "mean": 27812.047673,
+            "std": null,
+            "min": 27812.047673,
+            "max": 27812.047673
+          },
+          "model_calls": {
+            "count": 1,
+            "mean": 7.0,
+            "std": null,
+            "min": 7.0,
+            "max": 7.0
+          },
+          "tool_calls": {
+            "count": 1,
+            "mean": 16.0,
+            "std": null,
+            "min": 16.0,
+            "max": 16.0
+          },
+          "input_tokens": {
+            "count": 1,
+            "mean": 42250.0,
+            "std": null,
+            "min": 42250.0,
+            "max": 42250.0
+          },
+          "output_tokens": {
+            "count": 1,
+            "mean": 6086.0,
+            "std": null,
+            "min": 6086.0,
+            "max": 6086.0
+          },
+          "cache_read_tokens": {
+            "count": 1,
+            "mean": 40832.0,
+            "std": null,
+            "min": 40832.0,
+            "max": 40832.0
+          },
+          "reasoning_tokens": {
+            "count": 1,
+            "mean": 2632.0,
+            "std": null,
+            "min": 2632.0,
+            "max": 2632.0
+          },
+          "total_cost_usd": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "IoU_for_argument_extraction": {
+            "count": 1,
+            "mean": 0.391304347826087,
+            "std": null,
+            "min": 0.391304347826087,
+            "max": 0.391304347826087
+          },
+          "argument_level_precision": {
+            "count": 1,
+            "mean": 0.5625,
+            "std": null,
+            "min": 0.5625,
+            "max": 0.5625
+          },
+          "argument_level_recall": {
+            "count": 1,
+            "mean": 0.5625,
+            "std": null,
+            "min": 0.5625,
+            "max": 0.5625
+          },
+          "argument_level_f1": {
+            "count": 1,
+            "mean": 0.5625,
+            "std": null,
+            "min": 0.5625,
+            "max": 0.5625
+          },
+          "pair_level_precision": {
+            "count": 1,
+            "mean": 0.0,
+            "std": null,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "pair_level_recall": {
+            "count": 1,
+            "mean": 0.0,
+            "std": null,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "pair_level_f1": {
+            "count": 1,
+            "mean": 0.0,
+            "std": null,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "predicted_arguments": {
+            "count": 1,
+            "mean": 16.0,
+            "std": null,
+            "min": 16.0,
+            "max": 16.0
+          },
+          "golden_arguments": {
+            "count": 1,
+            "mean": 16.0,
+            "std": null,
+            "min": 16.0,
+            "max": 16.0
+          },
+          "matched_arguments": {
+            "count": 1,
+            "mean": 9.0,
+            "std": null,
+            "min": 9.0,
+            "max": 9.0
+          },
+          "predicted_pairs": {
+            "count": 1,
+            "mean": 13.0,
+            "std": null,
+            "min": 13.0,
+            "max": 13.0
+          },
+          "golden_pairs": {
+            "count": 1,
+            "mean": 13.0,
+            "std": null,
+            "min": 13.0,
+            "max": 13.0
+          },
+          "matched_pairs": {
+            "count": 1,
+            "mean": 0.0,
+            "std": null,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "success_rate": 1.0,
+        "failure_rate": 0.0
+      }
+    },
+    "rankings": {
+      "by_cost": [],
+      "by_duration": [
+        "specific-baseline"
+      ],
+      "by_argument_level_f1": [
+        "specific-baseline"
+      ],
+      "by_pair_level_f1": [
+        "specific-baseline"
+      ]
+    },
+    "metric_match_mode": "fuzzy",
+    "golden_dataset_version": "1.0.0",
+    "golden_dataset_path": "/home/igor/agentic-baseline/data/golden_dataset/argument-annotations.json"
+  }
+}

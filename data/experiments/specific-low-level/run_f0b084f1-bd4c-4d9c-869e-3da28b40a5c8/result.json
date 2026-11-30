@@ -1,0 +1,39 @@
+{
+  "experiment_id": "specific-low-level",
+  "run_id": "f0b084f1-bd4c-4d9c-869e-3da28b40a5c8",
+  "trace_id": "c444bad6-dfa2-442e-aa6d-b168cd2dd6f3",
+  "instance_id": "default",
+  "variant": "specific-low-level",
+  "run_index": 0,
+  "seed": 2910276254,
+  "base_seed": 20261202,
+  "config_hash": "79ad6bbc76aeee26b51205e64695abf8a71cbceb6c9c30e3b40117e13c8a206e",
+  "task": "Find counterarguments matching arguments in the reference text",
+  "answer": "Report persisted successfully.\n\n**What was done**\n\n1. **Deduplication (delegated to `task-specific-deduplicator`)** — the two candidate counterarguments were retained as meaningfully distinct positions (one targets the science/religion conflict claim, the other the inherent-cruelty claim); `9acd56add6cb973e` was confirmed as *supporting* R1–R2 rather than opposing them, and excluded from the counterargument set.\n\n2. **Style assessment (delegated to `task-specific-stylist`)** — no full style match exists between the polemical Russell-style reference and the hedged academic counterarguments. Recommendations adopted:\n   - `A7 ↔ A1` (religion/cruelty): **partial match** → recorded as `contradicts` (0.85), the strongest genuine negation.\n   - `A6 ↔ A2` (science vs. Churches): **mismatch** → recorded as `qualifies` (0.70), *not* `counterargues`, per the style-matching constraint.\n   - Secondary: `A7 → A5` qualifies (0.65); `A6 → A3` and `A6 → A4` qualify (0.45 each, weak topical fit).\n\n3. **Report assembly (done by me, not delegated)** — 7 arguments (A1–A5 = reference claims R3–R7 with their polemical styles; A6–A7 = the two counterarguments), 5 relations, 4 findings (including the style-mismatch note, the excluded supporting passage, and the coverage gaps for R1, R2, R5, R6, R7), and 4 unique sources, all 16-hex `document_id`s drawn from upstream retrieval.\n\n**Report ID:** `39a06b38-d246-4690-b584-918778349085`",
+  "status": "ok",
+  "final_report": {
+    "report_id": "39a06b38-d246-4690-b584-918778349085",
+    "file_path": "/home/igor/agentic-baseline/data/reports/39a06b38-d246-4690-b584-918778349085.json"
+  },
+  "report_answer": "Report persisted successfully.\n\n**What was done**\n\n1. **Deduplication (delegated to `task-specific-deduplicator`)** — the two candidate counterarguments were retained as meaningfully distinct positions (one targets the science/religion conflict claim, the other the inherent-cruelty claim); `9acd56add6cb973e` was confirmed as *supporting* R1–R2 rather than opposing them, and excluded from the counterargument set.\n\n2. **Style assessment (delegated to `task-specific-stylist`)** — no full style match exists between the polemical Russell-style reference and the hedged academic counterarguments. Recommendations adopted:\n   - `A7 ↔ A1` (religion/cruelty): **partial match** → recorded as `contradicts` (0.85), the strongest genuine negation.\n   - `A6 ↔ A2` (science vs. Churches): **mismatch** → recorded as `qualifies` (0.70), *not* `counterargues`, per the style-matching constraint.\n   - Secondary: `A7 → A5` qualifies (0.65); `A6 → A3` and `A6 → A4` qualify (0.45 each, weak topical fit).\n\n3. **Report assembly (done by me, not delegated)** — 7 arguments (A1–A5 = reference claims R3–R7 with their polemical styles; A6–A7 = the two counterarguments), 5 relations, 4 findings (including the style-mismatch note, the excluded supporting passage, and the coverage gaps for R1, R2, R5, R6, R7), and 4 unique sources, all 16-hex `document_id`s drawn from upstream retrieval.\n\n**Report ID:** `39a06b38-d246-4690-b584-918778349085`",
+  "report_id": "39a06b38-d246-4690-b584-918778349085",
+  "report_path": "/home/igor/agentic-baseline/data/reports/39a06b38-d246-4690-b584-918778349085.json",
+  "benchmark_status": "evaluated",
+  "benchmark_metrics": {
+    "IoU_for_argument_extraction": 0.21739130434782608,
+    "argument_level_precision": 0.4166666666666667,
+    "argument_level_recall": 0.3125,
+    "argument_level_f1": 0.35714285714285715,
+    "pair_level_precision": 0.0,
+    "pair_level_recall": 0.0,
+    "pair_level_f1": 0.0,
+    "predicted_arguments": 12,
+    "golden_arguments": 16,
+    "matched_arguments": 5,
+    "predicted_pairs": 4,
+    "golden_pairs": 13,
+    "matched_pairs": 0
+  },
+  "benchmark_match_mode": "fuzzy",
+  "golden_dataset_version": "1.0.0"
+}

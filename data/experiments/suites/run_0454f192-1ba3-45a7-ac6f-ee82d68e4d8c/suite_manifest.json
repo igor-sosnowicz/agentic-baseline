@@ -1,0 +1,236 @@
+{
+  "suite_id": "0454f192-1ba3-45a7-ac6f-ee82d68e4d8c",
+  "suite_dir": "/home/igor/agentic-baseline/data/experiments/suites/run_0454f192-1ba3-45a7-ac6f-ee82d68e4d8c",
+  "task": "Find counterarguments matching arguments in the reference text",
+  "instance_id": "default",
+  "base_seed": null,
+  "num_runs": 2,
+  "variants": [
+    {
+      "variant": "general-baseline",
+      "config_hash": "a95e183bdb5f6003f8945ce95334f98147fd6bbb8b7160fdfa00cebf56d5bc24",
+      "experiment_name": "baseline",
+      "succeeded": 2,
+      "failed": 0,
+      "runs": [
+        {
+          "run_index": 0,
+          "run_id": "4073635a-db91-4ec9-9c6f-8d68acf2678b",
+          "output_dir": "/home/igor/agentic-baseline/data/experiments/general-baseline/run_4073635a-db91-4ec9-9c6f-8d68acf2678b",
+          "seed": 225521929,
+          "config_hash": "a95e183bdb5f6003f8945ce95334f98147fd6bbb8b7160fdfa00cebf56d5bc24",
+          "status": "ok",
+          "error_type": null,
+          "error": null,
+          "duration_ms": 1387.506994
+        },
+        {
+          "run_index": 1,
+          "run_id": "3fa93322-d099-40a5-af40-ff0ba86e9de6",
+          "output_dir": "/home/igor/agentic-baseline/data/experiments/general-baseline/run_3fa93322-d099-40a5-af40-ff0ba86e9de6",
+          "seed": 3069157712,
+          "config_hash": "a95e183bdb5f6003f8945ce95334f98147fd6bbb8b7160fdfa00cebf56d5bc24",
+          "status": "ok",
+          "error_type": null,
+          "error": null,
+          "duration_ms": 877.688886
+        }
+      ]
+    },
+    {
+      "variant": "specific-baseline",
+      "config_hash": "",
+      "experiment_name": "baseline",
+      "succeeded": 0,
+      "failed": 2,
+      "runs": [
+        {
+          "run_index": 0,
+          "run_id": "",
+          "output_dir": "",
+          "seed": 21111319,
+          "config_hash": "",
+          "status": "error",
+          "error_type": "StructuredOutputValidationError",
+          "error": "Failed to parse structured output for tool 'Report': Failed to parse data to Report: 1 validation error for Report\n  Value error, A report must contain at least one finding or argument. [type=value_error, input_value={'sources': [], 'summary'... 'title': 'placeholder'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error.",
+          "duration_ms": null
+        },
+        {
+          "run_index": 1,
+          "run_id": "",
+          "output_dir": "",
+          "seed": 4262546726,
+          "config_hash": "",
+          "status": "error",
+          "error_type": "StructuredOutputValidationError",
+          "error": "Failed to parse structured output for tool 'Report': Failed to parse data to Report: 1 validation error for Report\n  Value error, A report must contain at least one finding or argument. [type=value_error, input_value={'arguments': [], 'relati... 'title': 'placeholder'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error.",
+          "duration_ms": null
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "task": "Find counterarguments matching arguments in the reference text",
+    "instance_id": "default",
+    "base_seed": null,
+    "num_runs": 2,
+    "variants": {
+      "general-baseline": {
+        "variant": "general-baseline",
+        "config_hash": "a95e183bdb5f6003f8945ce95334f98147fd6bbb8b7160fdfa00cebf56d5bc24",
+        "experiment_name": "",
+        "succeeded": 2,
+        "failed": 0,
+        "num_runs": 2,
+        "metrics": {
+          "total_duration_ms": {
+            "count": 2,
+            "mean": 1132.59794,
+            "std": 360.49584133849567,
+            "min": 877.688886,
+            "max": 1387.506994
+          },
+          "agent_execution_duration_ms": {
+            "count": 2,
+            "mean": 1048.2650495,
+            "std": 330.1172987031749,
+            "min": 814.836869,
+            "max": 1281.69323
+          },
+          "model_calls": {
+            "count": 2,
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "tool_calls": {
+            "count": 2,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "input_tokens": {
+            "count": 2,
+            "mean": 2376.0,
+            "std": 0.0,
+            "min": 2376.0,
+            "max": 2376.0
+          },
+          "output_tokens": {
+            "count": 2,
+            "mean": 70.0,
+            "std": 0.0,
+            "min": 70.0,
+            "max": 70.0
+          },
+          "cache_read_tokens": {
+            "count": 1,
+            "mean": 2304.0,
+            "std": null,
+            "min": 2304.0,
+            "max": 2304.0
+          },
+          "reasoning_tokens": {
+            "count": 2,
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "total_cost_usd": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          }
+        },
+        "success_rate": 1.0,
+        "failure_rate": 0.0
+      },
+      "specific-baseline": {
+        "variant": "specific-baseline",
+        "config_hash": "",
+        "experiment_name": "",
+        "succeeded": 0,
+        "failed": 2,
+        "num_runs": 2,
+        "metrics": {
+          "total_duration_ms": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "agent_execution_duration_ms": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "model_calls": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "tool_calls": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "input_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "output_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "cache_read_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "reasoning_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "total_cost_usd": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          }
+        },
+        "success_rate": 0.0,
+        "failure_rate": 1.0
+      }
+    },
+    "rankings": {
+      "by_cost": [],
+      "by_duration": [
+        "general-baseline"
+      ]
+    }
+  }
+}

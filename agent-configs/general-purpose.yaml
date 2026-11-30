@@ -1,6 +1,10 @@
 name: general-purpose
-model_provider: google
-model: gemini-2.5-flash
+model_provider:
+  - openrouter
+  - google
+model:
+  - deepseek/deepseek-v4.1-flash-1017
+  - gemini-2.5-flash
 reasoning_effort: medium
 tools:
   - find_websites
@@ -8,5 +12,6 @@ tools:
   - search_documents
   - read_document
   - save_report
+tool_choice: required
 system_prompt_path: ./prompts/general-purpose.md
 agent_state: GeneralAgentState # A class name from `agentic_baseline.agent_states`.

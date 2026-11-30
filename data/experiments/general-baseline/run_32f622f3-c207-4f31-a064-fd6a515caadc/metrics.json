@@ -1,0 +1,20 @@
+{
+  "run_id": "32f622f3-c207-4f31-a064-fd6a515caadc",
+  "trace_id": "0ccdb54d-7b0f-4d75-9a04-ea969f08efc0",
+  "instance_id": "default",
+  "variant": "general-baseline",
+  "run_index": 0,
+  "seed": 1497927179,
+  "config_hash": "a95e183bdb5f6003f8945ce95334f98147fd6bbb8b7160fdfa00cebf56d5bc24",
+  "status": "ok",
+  "agent_build_duration_ms": 17.466335,
+  "agent_execution_duration_ms": 6766.634404,
+  "total_duration_ms": 6851.221812,
+  "model_calls": 3,
+  "tool_calls": 2,
+  "input_tokens": 5427,
+  "output_tokens": 578,
+  "cache_read_tokens": null,
+  "reasoning_tokens": 351,
+  "total_cost_usd": null
+}

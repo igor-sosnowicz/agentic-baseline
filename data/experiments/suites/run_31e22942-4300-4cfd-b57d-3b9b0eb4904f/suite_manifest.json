@@ -1,0 +1,1165 @@
+{
+  "suite_id": "31e22942-4300-4cfd-b57d-3b9b0eb4904f",
+  "suite_dir": "/home/igor/agentic-baseline/data/experiments/suites/run_31e22942-4300-4cfd-b57d-3b9b0eb4904f",
+  "task": "Find counterarguments matching arguments in the reference text",
+  "instance_id": "default",
+  "base_seed": 20261130,
+  "num_runs": 1,
+  "metric_match_mode": "fuzzy",
+  "golden_dataset_path": "/home/igor/agentic-baseline/data/golden_dataset/argument-annotations.json",
+  "golden_dataset_version": "1.0.0",
+  "golden_dataset_available": true,
+  "golden_dataset_error": null,
+  "benchmark_metrics_available": true,
+  "evaluated_runs": 2,
+  "variants": [
+    {
+      "variant": "general-baseline",
+      "config_hash": "a22e831e455f64afddc78816b698aac8fddb2e2ce6765ef6b84b10ab3eee93d5",
+      "experiment_name": "baseline",
+      "succeeded": 1,
+      "failed": 0,
+      "runs": [
+        {
+          "run_index": 0,
+          "run_id": "c536507b-78f9-42e6-853d-7b7d48465314",
+          "output_dir": "/home/igor/agentic-baseline/data/experiments/general-baseline/run_c536507b-78f9-42e6-853d-7b7d48465314",
+          "seed": 3713398481,
+          "base_seed": 20261130,
+          "config_hash": "a22e831e455f64afddc78816b698aac8fddb2e2ce6765ef6b84b10ab3eee93d5",
+          "status": "ok",
+          "error_type": null,
+          "error": null,
+          "duration_ms": 29763.728548
+        }
+      ]
+    },
+    {
+      "variant": "specific-baseline",
+      "config_hash": "74d58d65e06884e26b59090235d63f927edc97a9dda9c661bc4291eda6ba901f",
+      "experiment_name": "baseline",
+      "succeeded": 1,
+      "failed": 0,
+      "runs": [
+        {
+          "run_index": 0,
+          "run_id": "b10a8606-c121-41be-8b2d-58ed21a57d09",
+          "output_dir": "/home/igor/agentic-baseline/data/experiments/specific-baseline/run_b10a8606-c121-41be-8b2d-58ed21a57d09",
+          "seed": 3713398481,
+          "base_seed": 20261130,
+          "config_hash": "74d58d65e06884e26b59090235d63f927edc97a9dda9c661bc4291eda6ba901f",
+          "status": "ok",
+          "error_type": null,
+          "error": null,
+          "duration_ms": 24010.33858
+        }
+      ]
+    },
+    {
+      "variant": "general-high-level",
+      "config_hash": "f3d4ca2b3c5cbcb8cd9d2b0983ac3e9f5137d7b751e3b345038969aba36f91cb",
+      "experiment_name": "high_level",
+      "succeeded": 0,
+      "failed": 1,
+      "runs": [
+        {
+          "run_index": 0,
+          "run_id": "c19b3a9f-e377-4643-b3fb-0e6a05bd7155",
+          "output_dir": "/home/igor/agentic-baseline/data/experiments/general-high-level/run_c19b3a9f-e377-4643-b3fb-0e6a05bd7155",
+          "seed": 3713398481,
+          "base_seed": 20261130,
+          "config_hash": "f3d4ca2b3c5cbcb8cd9d2b0983ac3e9f5137d7b751e3b345038969aba36f91cb",
+          "status": "error",
+          "error_type": "NodeError",
+          "error": "## Reference document identified\n\n**Reference text:** `000.txt` — document_id `86345718047a11df` (Bertrand Russell, \"Why I Am Not a Christian\" excerpt). This is the text that argues a position.\n\n**Counter-texts (synthetic):**\n- `syn_06.txt` — `5f0d7caf60371d62`\n- `syn_07.txt` — `db706645e685eebb`\n- `syn_01.txt` — `9acd56add6cb973e` (this one *agrees* with the reference; it is a supporting restatement, not a counterargument)\n\nThe remaining documents (`005`, `006`, `007`, `008`, `013`, `014`, `015`) are on unrelated topics (community service, homelessness, cyber threat, voting) and are not relevant.\n\n---\n\n## Arguments extracted from the reference text (`86345718047a11df`)\n\n**Argument 1 — Religion is rooted in fear.**\n- claim: Religion is primarily and mainly based on fear — the terror of the unknown and the wish for a protective \"elder brother\" who will stand by you in trouble.\n- evidence:\n  - \"Religion is based, I think, primarily and mainly upon fear.\"\n  - \"It is partly the terror of the unknown, and partly… the wish to feel that you have a kind of elder brother who will stand by you in all your troubles and disputes.\"\n  - \"Fear is the basis of the whole thing—fear of the mysterious, fear of defeat, fear of death.\"\n- style: Psychological / etiological explanation — a causal-genetic account of religion's origin in human emotion, delivered in a first-person reflective register (\"I think\"), with definitional framing.\n- source_ids: `86345718047a11df`\n\n**Argument 2 — Religion and cruelty go hand-in-hand because fear breeds cruelty.**\n- claim: Fear is the parent of cruelty, so it is no wonder that religion and cruelty have gone hand-in-hand; both share fear as their basis.\n- evidence:\n  - \"Fear is the parent of cruelty, and therefore it is no wonder if cruelty and religion has gone hand-in-hand.\"\n  - \"It is because fear is at the basis of those two things.\"\n- style: Aphoristic causal generalization — a compact deductive move linking two phenomena through a shared cause, carrying a moral indictment of religion.\n- source_ids: `86345718047a11df`\n\n**Argument 3 — Science can overcome fear and has advanced against religion.**\n- claim: Science lets us understand and master the world and can help us get over the \"craven fear\" mankind has lived in; science has forced its way step by step against the Christian religion and the Churches.\n- evidence:\n  - \"In this world we can now begin a little to understand things, and a little to master them by help of science, which has forced its way step by step against the Christian religion, against the Churches, and against the opposition of all the old precepts.\"\n  - \"Science can help us to get over this craven fear in which mankind has lived for so many generations.\"\n- style: Historical-progress narrative — appeal to science's empirical achievements, framed adversarially as science versus the Churches.\n- source_ids: `86345718047a11df`\n\n**Argument 4 — Rely on our own efforts, not \"allies in the sky\"; the churches have made the world worse.**\n- claim: Instead of inventing imaginary supports and \"allies in the sky,\" we should look to our own efforts to make this world a fit place to live — unlike the world the churches have made over the centuries.\n- evidence:\n  - \"Science can teach us, and I think our own hearts can teach us, no longer to look round for imaginary supports, no longer to invent allies in the sky, but rather to look to our own efforts here below to make this world a fit place to live in, instead of the sort of place that the churches in all these centuries have made it.\"\n- style: Normative / exhortative humanism — rhetorical contrast (imaginary supports vs. own efforts), an appeal to \"our own hearts,\" and an indictment of the churches.\n- source_ids: `86345718047a11df`\n\n---\n\n## Provisional counter-text mapping (for the finaliser / stylist to verify)\n\nPer the task, the counter-texts that appear to answer the reference arguments are:\n\n- **`5f0d7caf60371d62` (syn_06)** — counters Arguments 3 and 4: science \"cannot independently answer every philosophical or ethical question\"; religion and science \"can therefore serve complementary roles.\" Style: measured, concession-then-qualification, complementary-roles framing.\n- **`db706645e685eebb` (syn_07)** — counters Argument 2: \"religious teachings have also inspired charity, forgiveness and peaceful social movements\"; \"inaccurate to assume that religion inherently produces cruelty.\" Style: counter-example / empirical rebuttal of a causal generalization.\n- **`9acd56add6cb973e` (syn_01)** — *not* a counterargument; it restates and endorses Argument 1 (\"religion is primarily a psychological response to human insecurity\"). Flag as an agreeing/supporting text rather than a counter.\n\nNote: style similarity between each argument and its matched counterargument should be assessed by the stylist; the above pairing is based on topical/argumentative correspondence, not a style judgment.; {\n  \"arguments\": [\n    {\n      \"claim\": \"Religion is primarily and mainly based on fear — the terror of the unknown and the wish for a protective 'elder brother' who will stand by you in trouble.\",\n      \"evidence\": [\n        \"\\\"Religion is based, I think, primarily and mainly upon fear.\\\"\",\n        \"\\\"It is partly the terror of the unknown, and partly… the wish to feel that you have a kind of elder brother who will stand by you in all your troubles and disputes.\\\"\",\n        \"\\\"Fear is the basis of the whole thing—fear of the mysterious, fear of defeat, fear of death.\\\"\"\n      ],\n      \"style\": \"Psychological / etiological explanation — a causal-genetic account of religion's origin in human emotion, delivered in a first-person reflective register (\\\"I think\\\"), with definitional framing. Sober and analytical rather than polemical; authority rests on introspective plausibility, not data.\"\n    },\n    {\n      \"claim\": \"Fear is the parent of cruelty, so it is no wonder that religion and cruelty have gone hand-in-hand; both share fear as their basis.\",\n      \"evidence\": [\n        \"\\\"Fear is the parent of cruelty, and therefore it is no wonder if cruelty and religion has gone hand-in-hand.\\\"\",\n        \"\\\"It is because fear is at the basis of those two things.\\\"\"\n      ],\n      \"style\": \"Aphoristic causal generalization — a compact deductive move linking two phenomena through a shared cause, carrying a moral indictment of religion. Assertoric and proverb-like; the persuasive force comes from the neatness of the causal formula rather than from cited instances.\"\n    },\n    {\n      \"claim\": \"Science lets us understand and master the world and can help us get over the 'craven fear' mankind has lived in; science has forced its way step by step against the Christian religion and the Churches.\",\n      \"evidence\": [\n        \"\\\"In this world we can now begin a little to understand things, and a little to master them by help of science, which has forced its way step by step against the Christian religion, against the Churches, and against the opposition of all the old precepts.\\\"\",\n        \"\\\"Science can help us to get over this craven fear in which mankind has lived for so many generations.\\\"\"\n      ],\n      \"style\": \"Historical-progress narrative — appeal to science's empirical achievements, framed adversarially as science versus the Churches. Confident, forward-looking, mildly triumphalist; authority rests on the record of scientific advance.\"\n    },\n    {\n      \"claim\": \"Instead of inventing imaginary supports and 'allies in the sky,' we should look to our own efforts to make this world a fit place to live — unlike the world the churches have made over the centuries.\",\n      \"evidence\": [\n        \"\\\"Science can teach us, and I think our own hearts can teach us, no longer to look round for imaginary supports, no longer to invent allies in the sky, but rather to look to our own efforts here below to make this world a fit place to live in, instead of the sort of place that the churches in all these centuries have made it.\\\"\"\n      ],\n      \"style\": \"Normative / exhortative humanism — rhetorical contrast (imaginary supports vs. own efforts), an appeal to \\\"our own hearts,\\\" and an indictment of the churches. Hortatory and morally charged; persuasion through contrast and shared sentiment rather than demonstration.\"\n    },\n    {\n      \"claim\": \"Science cannot independently answer every philosophical or ethical question; religion and science can therefore serve complementary roles.\",\n      \"evidence\": [\n        \"Science \\\"cannot independently answer every philosophical or ethical question.\\\"\",\n        \"Religion and science \\\"can therefore serve complementary roles.\\\"\"\n      ],\n      \"style\": \"Measured, concession-then-qualification argument with a complementary-roles framing. Conciliatory and boundary-drawing rather than adversarial; it grants science's competence in its own domain and then limits its scope. Note for the stylist: this is a *qualifying* register, not the reference's adversarial progress narrative — style similarity with Arguments 3 and 4 is partial at best and should be verified.\"\n    },\n    {\n      \"claim\": \"Religious teachings have also inspired charity, forgiveness and peaceful social movements, so it is inaccurate to assume that religion inherently produces cruelty.\",\n      \"evidence\": [\n        \"\\\"Religious teachings have also inspired charity, forgiveness and peaceful social movements.\\\"\",\n        \"It is \\\"inaccurate to assume that religion inherently produces cruelty.\\\"\"\n      ],\n      \"style\": \"Counter-example / empirical rebuttal of a causal generalization. Enumerative and falsificationist: it answers an aphoristic universal claim by producing instances that the claim cannot accommodate. Reasonably well matched to Argument 2's generalizing register, though it argues by enumeration where Argument 2 argues by aphorism.\"\n    },\n    {\n      \"claim\": \"Religion is primarily a psychological response to human insecurity.\",\n      \"evidence\": [\n        \"\\\"Religion is primarily a psychological response to human insecurity.\\\"\"\n      ],\n      \"style\": \"Restatement / endorsement in the same psychological-etiological register as Argument 1. This is an *agreeing* text, not a counterargument — it paraphrases and affirms the reference's claim rather than contesting it.\"\n    }\n  ]  }; Report saved (`ad2639ce-5630-40a1-ac2a-a1f08d58fa2c`).\n\n**Assembly summary:**\n\n- **7 arguments** — A1–A4 from the reference text (`86345718047a11df`), A5 from `5f0d7caf60371d62`, A6 from `db706645e685eebb`, A7 from `9acd56add6cb973e`.\n- **7 relations** — 3 `counterargues` (A5→A3, A5→A4, A6→A2), 1 `qualifies` (A6→A1), 3 `supports` (A2→A1, A3→A4, A7→A1). No self-relations, no duplicate (source, target, type) triples.\n- **Style matching** — A6→A2 is a partial match (enumeration vs. aphorism); A5→A3 and A5→A4 are flagged as mismatched (conciliatory boundary-drawing vs. adversarial progress narrative / exhortative humanism). Flags are recorded in the argument `style` fields and in the relation explanations.\n- **Agreeing text handled** — `9acd56add6cb973e` was not treated as a counterargument; it is preserved as a supporting restatement (A7) so the distinct position is not lost.\n- **3 findings** covering the reference's case, the division of labour among the counter-texts, and the style-matching caveat.\n- **4 sources**, all IDs matching `^[a-f0-9]{16}$`; the unrelated documents (005, 006, 007, 008, 013, 014, 015) were excluded.",
+          "duration_ms": 40639.793735
+        }
+      ]
+    },
+    {
+      "variant": "specific-high-level",
+      "config_hash": "bbf18a50d155e9e23d2e0c3733dbc2e97504eab12bbbff73ee47e1f18880ba52",
+      "experiment_name": "high_level",
+      "succeeded": 0,
+      "failed": 1,
+      "runs": [
+        {
+          "run_index": 0,
+          "run_id": "09893505-1e10-4a8e-8d60-a568fe13da07",
+          "output_dir": "/home/igor/agentic-baseline/data/experiments/specific-high-level/run_09893505-1e10-4a8e-8d60-a568fe13da07",
+          "seed": 3713398481,
+          "base_seed": 20261130,
+          "config_hash": "bbf18a50d155e9e23d2e0c3733dbc2e97504eab12bbbff73ee47e1f18880ba52",
+          "status": "error",
+          "error_type": "NodeError",
+          "error": "I searched the local corpus and read every candidate document. The only real (non-synthetic) source text on the religion/science topic is `000.txt` (Russell's \"Why I Am Not a Christian\" excerpt), which I treat as the reference text. The synthetic documents `syn_01`, `syn_06` and `syn_07` are the candidate argument texts; `014.txt` (voting) and `015.txt` (charity) are off-topic and were excluded.\n\n## Reference text and its central arguments\n\n**Reference: `000.txt` — document_id `86345718047a11df`**\n\n- **R1:** Religion is based primarily and mainly upon fear (terror of the unknown, fear of death, the wish for an \"elder brother\").\n  - Evidence: \"Religion is based, I think, primarily and mainly upon fear.\" / \"Fear is the basis of the whole thing—fear of the mysterious, fear of defeat, fear of death.\"\n- **R2:** Fear is the parent of cruelty, so religion and cruelty have gone hand-in-hand.\n  - Evidence: \"Fear is the parent of cruelty, and therefore it is no wonder if cruelty and religion has gone hand-in-hand.\"\n- **R3:** Science can help humanity overcome \"craven fear\" and replace religion's \"imaginary supports\" and \"allies in the sky\" with reliance on our own efforts.\n  - Evidence: \"Science can help us to get over this craven fear in which mankind has lived for so many generations.\" / \"no longer to invent allies in the sky, but rather to look to our own efforts here below to make this world a fit place to live in.\"\n- **Style (reference):** Polemical, assertive, first-person, with vivid antithetical imagery (\"elder brother\", \"allies in the sky\") and a prosecutorial tone against \"the Churches\" and \"the Christian religion\".\n\n## Counterarguments found in the corpus\n\n**1. Counterargument to R2 — source `syn_07` (document_id `db706645e685eebb`)**\n- **claim:** It is inaccurate to assume that religion inherently produces cruelty, because religious teachings have also inspired charity, forgiveness and peaceful social movements, even though religious institutions have sometimes supported violence.\n- **evidence:**\n  - \"Although religious institutions have sometimes contributed to violence, religious teachings have also inspired charity, forgiveness and peaceful social movements.\"\n  - \"It is therefore inaccurate to assume that religion inherently produces cruelty simply because some historical religious institutions have supported violent actions.\"\n- **style:** Concessive, balanced, corrective rebuttal; grants a limited premise (\"sometimes contributed to violence\") and then reverses the inference. Measured and academic rather than polemical.\n- **counters:** R2 (the \"religion and cruelty go hand-in-hand\" claim).\n- **style-match note:** Mismatch — the reference is polemical/assertive, whereas this counterargument is concessive and measured. The stylist should flag this pair as stylistically mismatched.\n\n**2. Counterargument to R3 — source `syn_06` (document_id `5f0d7caf60371d62`)**\n- **claim:** Science cannot independently answer every philosophical or ethical question; questions of meaning, moral obligation and human purpose require non-empirical reflection, so religion and science can serve complementary roles rather than science replacing religion.\n- **evidence:**\n  - \"Science is highly effective at explaining natural phenomena, but it cannot independently answer every philosophical or ethical question.\"\n  - \"Questions about the meaning of life, moral obligations and human purpose may require forms of reflection that go beyond empirical investigation.\"\n  - \"Religion and science can therefore serve complementary roles.\"\n- **style:** Conciliatory, qualifying, moderate and philosophical; concedes science's effectiveness before limiting its scope. Non-confrontational.\n- **counters:** R3 (the claim that science can supplant religion and dispel the fears religion answers).\n- **style-match note:** Mismatch — the reference is assertive and anti-religious, whereas this counterargument is conciliatory and complementary. The stylist should flag this pair as stylistically mismatched.\n\n## Non-counterargument noted (to avoid a false pairing)\n\n**`syn_01` (document_id `9acd56add6cb973e`)** — This text agrees with and extends R1 rather than opposing it: \"Religion often emerges from people's fear of death, uncertainty and events they cannot explain... This suggests that religion is primarily a psychological response to human insecurity rather than a source of objective truth.\" It shares the reference's fear-based diagnosis and only reframes the conclusion in naturalistic/psychological terms. It should **not** be treated as a counterargument to `000.txt`; it is a supporting/near-duplicate argument. Its style is explanatory and analytical, not polemical.\n\n## Summary\n\n- Counterargument to R2: `syn_07` (`db706645e685eebb`) — religion is not inherently cruel; it also inspires charity, forgiveness and peace.\n- Counterargument to R3: `syn_06` (`5f0d7caf60371d62`) — science cannot answer all philosophical/ethical questions; religion and science are complementary.\n- No counterargument to R1 (religion is based on fear) was found in the corpus; `syn_01` supports rather than opposes it.\n- Both genuine counterarguments are stylistically more measured/concessive than the polemical reference text, so both pairs carry a style mismatch that the stylist should note.; {\n  \"arguments\": [\n    {\n      \"claim\": \"Religion is based primarily and mainly upon fear — terror of the mysterious, fear of defeat and fear of death, together with the wish for an 'elder brother' to protect us.\",\n      \"evidence\": [\n        \"Religion is based, I think, primarily and mainly upon fear.\",\n        \"Fear is the basis of the whole thing—fear of the mysterious, fear of defeat, fear of death.\"\n      ],\n      \"style\": \"Polemical, assertive, first-person diagnostic; vivid antithetical imagery ('elder brother') delivered in a prosecutorial tone against the Churches. Reference argument R1 (000.txt). No counterargument to this claim was found in the corpus; syn_01 supports rather than opposes it, so no style-matched opposing pair exists for R1.\"\n    },\n    {\n      \"claim\": \"Fear is the parent of cruelty, so religion and cruelty have gone hand-in-hand.\",\n      \"evidence\": [\n        \"Fear is the parent of cruelty, and therefore it is no wonder if cruelty and religion has gone hand-in-hand.\"\n      ],\n      \"style\": \"Aphoristic, prosecutorial indictment; compressed causal assertion ('fear is the parent of cruelty') used to convict religion by association. Reference argument R2 (000.txt).\"\n    },\n    {\n      \"claim\": \"Science can help humanity overcome its 'craven fear' and replace religion's 'imaginary supports' and 'allies in the sky' with reliance on our own efforts to make this world a fit place to live in.\",\n      \"evidence\": [\n        \"Science can help us to get over this craven fear in which mankind has lived for so many generations.\",\n        \"no longer to invent allies in the sky, but rather to look to our own efforts here below to make this world a fit place to live in.\"\n      ],\n      \"style\": \"Hortatory, prescriptive and antithetical; contrasts 'allies in the sky' with 'our own efforts here below' in an assertive, secularly exhortatory register. Reference argument R3 (000.txt).\"\n    },\n    {\n      \"claim\": \"It is inaccurate to assume that religion inherently produces cruelty, because religious teachings have also inspired charity, forgiveness and peaceful social movements, even though religious institutions have sometimes supported violence.\",\n      \"evidence\": [\n        \"Although religious institutions have sometimes contributed to violence, religious teachings have also inspired charity, forgiveness and peaceful social movements.\",\n        \"It is therefore inaccurate to assume that religion inherently produces cruelty simply because some historical religious institutions have supported violent actions.\"\n      ],\n      \"style\": \"Concessive, balanced, corrective rebuttal; grants a limited premise ('sometimes contributed to violence') then reverses the inference. Measured and academic rather than polemical. STYLE MISMATCH: counters R2, which is aphoristic and prosecutorial; this counterargument is concessive and hedged, so the pair is stylistically mismatched and should be flagged by the stylist. Source syn_07 (db706645e685eebb).\"\n    },\n    {\n      \"claim\": \"Science cannot independently answer every philosophical or ethical question; questions of meaning, moral obligation and human purpose require non-empirical reflection, so religion and science can serve complementary roles rather than science replacing religion.\",\n      \"evidence\": [\n        \"Science is highly effective at explaining natural phenomena, but it cannot independently answer every philosophical or ethical question.\",\n        \"Questions about the meaning of life, moral obligations and human purpose may require forms of reflection that go beyond empirical investigation.\",\n        \"Religion and science can therefore serve complementary roles.\"\n      ],\n      \"style\": \"Conciliatory, qualifying and philosophical; concedes science's effectiveness before limiting its scope, and offers a complementary rather than adversarial conclusion. Non-confrontational. STYLE MISMATCH: counters R3, which is hortatory and anti-religious; this counterargument is conciliatory and moderate, so the pair is stylistically mismatched and should be flagged by the stylist. Source syn_06 (5f0d7caf60371d62).\"\n    },\n    {\n      \"claim\": \"Religion often emerges from people's fear of death, uncertainty and events they cannot explain, suggesting that religion is primarily a psychological response to human insecurity rather than a source of objective truth.\",\n      \"evidence\": [\n        \"Religion often emerges from people's fear of death, uncertainty and events they cannot explain.\",\n        \"This suggests that religion is primarily a psychological response to human insecurity rather than a source of objective truth.\"\n      ],\n      \"style\": \"Explanatory and analytical, naturalistic in vocabulary; shares the reference's fear-based diagnosis and only reframes the conclusion. NOT A COUNTERARGUMENT: this supports and extends R1 rather than opposing it, so it must not be paired as an opposing argument to 000.txt. Source syn_01 (9acd56add6cb973e).\"\n    }\n  ]\n}; Report persisted successfully (`b01d581d-03ff-4b37-a691-e6a9ca7c4587`).\n\n**What was assembled:**\n\n- **Sources (4):** `86345718047a11df` (000.txt, Russell reference text), `db706645e685eebb` (syn_07), `5f0d7caf60371d62` (syn_06), `9acd56add6cb973e` (syn_01).\n- **Arguments (6):** A1–A3 are the reference text's claims (fear-origin, fear→cruelty, science as replacement); A4 (syn_07) and A5 (syn_06) are the two genuine counterarguments; A6 (syn_01) is retained as a supporting argument rather than a false opposing pair.\n- **Relations (6):**\n  - `A4 counterargues A2` — religion not inherently cruel (style mismatch flagged: aphoristic/prosecutorial vs. concessive/academic).\n  - `A5 counterargues A3` — science cannot answer all ethical/philosophical questions (style mismatch flagged: hortatory/anti-religious vs. conciliatory/moderate).\n  - `A6 supports A1` — shares the fear-based diagnosis.\n  - `A4 qualifies A2` and `A5 qualifies A3` — each concedes a limited premise of the argument it opposes.\n  - `A3 related_to A1` — science offered as the remedy for fear-rooted religion.\n- **Findings (3):** single reference text anchors the debate; no counterargument exists for R1; both counterargument pairs carry a rhetorical style mismatch.\n\nNo counterargument to the fear-origin claim (A1) was found in the corpus, and syn_01 was deliberately not paired as an opposing argument.",
+          "duration_ms": 58669.259412
+        }
+      ]
+    },
+    {
+      "variant": "general-low-level",
+      "config_hash": "0cc42390e6680bb4462c4f14b70b16d87c87d2f714b2864c043270c4d45771fb",
+      "experiment_name": "low_level",
+      "succeeded": 0,
+      "failed": 1,
+      "runs": [
+        {
+          "run_index": 0,
+          "run_id": "da27a07a-256a-498a-9d25-46ed686fab32",
+          "output_dir": "/home/igor/agentic-baseline/data/experiments/general-low-level/run_da27a07a-256a-498a-9d25-46ed686fab32",
+          "seed": 3713398481,
+          "base_seed": 20261130,
+          "config_hash": "0cc42390e6680bb4462c4f14b70b16d87c87d2f714b2864c043270c4d45771fb",
+          "status": "error",
+          "error_type": "NodeError",
+          "error": "## Reference Text Identified\n\n**Reference text:** `86345718047a11df` (000.txt) — a passage from Bertrand Russell arguing that religion is rooted in fear and that science can help humanity overcome that fear. It is the only sustained, first-person argumentative passage in the set; the `syn_*.txt` files are short synthetic passages on the same topic that function as counter-texts.\n\n## Arguments Extracted from the Reference Text\n\n**Argument 1 — The psychological-origin thesis**\n- **claim:** Religion originates primarily in fear, not in reason or evidence.\n- **evidence:**\n  - \"Religion is based, I think, primarily and mainly upon fear.\"\n  - \"It is partly the terror of the unknown, and partly, as I have said, the wish to feel that you have a kind of elder brother who will stand by you in all your troubles and disputes.\"\n  - \"Fear is the basis of the whole thing—fear of the mysterious, fear of defeat, fear of death.\"\n- **style:** Causal/psychological explanation — a genealogical account of religion's origin in human emotion, offered as a diagnosis of belief's motive rather than a refutation of its content.\n- **source_ids:** `86345718047a11df`\n\n**Argument 2 — The fear–cruelty linkage**\n- **claim:** Because fear underlies both religion and cruelty, the historical alliance of religion with cruelty is explained rather than accidental.\n- **evidence:**\n  - \"Fear is the parent of cruelty, and therefore it is no wonder if cruelty and religion has gone hand-in-hand. It is because fear is at the basis of those two things.\"\n- **style:** Moral indictment built on a causal inference — moves from a shared cause (fear) to an explanation of observed historical harm, implicitly charging religion with moral complicity.\n- **source_ids:** `86345718047a11df`\n\n**Argument 3 — Science as the means of overcoming fear**\n- **claim:** Science, having advanced against religious opposition, can now dispel the fear in which mankind has lived and enable us to understand and master the world.\n- **evidence:**\n  - \"In this world we can now begin a little to understand things, and a little to master them by help of science, which has forced its way step by step against the Christian religion, against the Churches, and against the opposition of all the old precepts.\"\n  - \"Science can help us to get over this craven fear in which mankind has lived for so many generations.\"\n- **style:** Appeal to science as a liberating force, combined with a historical-progress narrative of science overcoming ecclesiastical resistance.\n- **source_ids:** `86345718047a11df`\n\n**Argument 4 — Self-reliance over \"imaginary supports\"**\n- **claim:** We should abandon the search for supernatural consolation and instead rely on our own efforts to improve life in this world.\n- **evidence:**\n  - \"Science can teach us, and I think our own hearts can teach us, no longer to look round for imaginary supports, no longer to invent allies in the sky, but rather to look to our own efforts here below to make this world a fit place to live in, instead of the sort of place that the churches in all these centuries have made it.\"\n- **style:** Normative exhortation / humanist moral appeal — an \"ought\" conclusion recommending a reorientation of hope from the next world to this one, closing with a moral indictment of the churches' historical record.\n- **source_ids:** `86345718047a11df`\n\n## Relevant Counter-Texts (flagged for the finaliser — not matched here)\n\n- `9acd56add6cb973e` (syn_01.txt) — restates the fear/psychology thesis but reframes it as a neutral descriptive claim (\"religion is primarily a psychological response to human insecurity rather than a source of objective truth\"). Topically relevant to Argument 1.\n- `5f0d7caf60371d62` (syn_06.txt) — argues science cannot answer every philosophical/ethical question and that \"Religion and science can therefore serve complementary roles.\" Topically relevant to Arguments 3 and 4.\n- `db706645e685eebb` (syn_07.txt) — argues religious teachings also inspired charity/forgiveness/peace, so it is \"inaccurate to assume that religion inherently produces cruelty.\" Topically relevant to Argument 2.\n\nPer my role, the actual counterargument matching and style-pairing is left to the finaliser.; {\"arguments\": [{\"claim\": \"...\", \"evidence\": [\"...\"], \"style\": \"...\"}]}; Report assembled and persisted.\n\n**Report ID:** `cb920262-5c00-401a-a842-0d448cc084a3`\n\n**What was done (via delegation):**\n- **Deduplicator** confirmed the 7-argument set is duplicate-free and ruled that C1 is a distinct, compatible-but-differently-framed position rather than a duplicate of A1.\n- **Stylist** assessed the four proposed pairs: only **C3 → A2** is a style-compatible counterargument; **C2 → A3** and **C2 → A4** are cross-style mismatches (flagged in the relation explanations); **C1 → A1** is a qualifying restatement, not opposition.\n\n**Report contents:**\n- 4 reference arguments (A1–A4) from `86345718047a11df` (Russell passage)\n- 3 counter-text arguments (C1–C3) from `9acd56add6cb973e`, `5f0d7caf60371d62`, `db706645e685eebb`\n- 7 relations: 2 supports, 1 related_to, 1 qualifies, 3 counterargues (2 carrying explicit style-mismatch flags)\n- 3 findings, 4 sources — all document_ids validated against the `^[a-f0-9]{16}$` pattern",
+          "duration_ms": 120227.151489
+        }
+      ]
+    },
+    {
+      "variant": "specific-low-level",
+      "config_hash": "79ad6bbc76aeee26b51205e64695abf8a71cbceb6c9c30e3b40117e13c8a206e",
+      "experiment_name": "low_level",
+      "succeeded": 0,
+      "failed": 1,
+      "runs": [
+        {
+          "run_index": 0,
+          "run_id": "04411eb0-00f7-4323-a62d-c89c891e0ea9",
+          "output_dir": "/home/igor/agentic-baseline/data/experiments/specific-low-level/run_04411eb0-00f7-4323-a62d-c89c891e0ea9",
+          "seed": 3713398481,
+          "base_seed": 20261130,
+          "config_hash": "79ad6bbc76aeee26b51205e64695abf8a71cbceb6c9c30e3b40117e13c8a206e",
+          "status": "error",
+          "error_type": "NodeError",
+          "error": "## Status note\n\nI read the reference text (`86345718047a11df`, 000.txt — Russell, *Why I Am Not a Christian*) and all three candidate documents (`9acd56add6cb973e` syn_01, `5f0d7caf60371d62` syn_06, `db706645e685eebb` syn_07). The `task-specific-claim-finder` delegation completed and returned the reference-text claim set. The follow-up `task-specific-evidence-matcher` / `task-specific-argument-combiner` delegations could not be issued because the run hit its tool-call limit (7/6). The counterargument list below is therefore assembled from the claim-finder's output plus my own direct reads of the three candidate documents; every quote is verbatim from a document I read.\n\n## Reference arguments (from 000.txt, `86345718047a11df`)\n\n- R1: Religion is based \"primarily and mainly upon fear\" (terror of the unknown + wish for an \"elder brother\" protector); \"Fear is the basis of the whole thing.\"\n- R2: \"Fear is the parent of cruelty, and therefore it is no wonder if cruelty and religion has gone hand-in-hand.\"\n- R3: Science \"has forced its way step by step against the Christian religion, against the Churches\"; science can cure \"this craven fear\"; we should stop seeking \"imaginary supports\" and \"allies in the sky.\"\n- R4: The churches \"in all these centuries\" have made the world an unfit place to live.\n\n## Counterarguments found\n\n**1. Counter to R2 (cruelty–religion linkage)**\n- `claim`: It is inaccurate to claim religion inherently produces cruelty; although religious institutions have sometimes contributed to violence, religious teachings have also inspired charity, forgiveness and peaceful social movements.\n- `evidence`:\n  - \"Although religious institutions have sometimes contributed to violence, religious teachings have also inspired charity, forgiveness and peaceful social movements.\"\n  - \"It is therefore inaccurate to assume that religion inherently produces cruelty simply because some historical religious institutions have supported violent actions.\"\n- `style`: Concessive and measured; grants the premise (\"sometimes contributed to violence\") then rebuts the generalisation with counter-examples — a balanced, quasi-empirical refutation rather than a polemic.\n- `source_ids`: [\"db706645e685eebb\"]\n- Style-match note: this is a **mismatch** with Russell's aphoristic, polemical assertion (\"no wonder…\"); the counter is conciliatory/qualifying where the target is assertive.\n\n**2. Counter to R3 (science supplants religion / religion as mere \"imaginary support\")**\n- `claim`: Science, though highly effective at explaining natural phenomena, cannot independently answer every philosophical or ethical question; questions of meaning, moral obligation and human purpose may require non-empirical reflection, so religion and science can serve complementary roles.\n- `evidence`:\n  - \"Science is highly effective at explaining natural phenomena, but it cannot independently answer every philosophical or ethical question.\"\n  - \"Questions about the meaning of life, moral obligations and human purpose may require forms of reflection that go beyond empirical investigation.\"\n  - \"Religion and science can therefore serve complementary roles.\"\n- `style`: Conciliatory and balanced; concedes science's explanatory power before delimiting its scope — a \"complementarity\" argument, not a denunciation.\n- `source_ids`: [\"5f0d7caf60371d62\"]\n- Style-match note: **mismatch** with Russell's hortatory, loaded rhetoric (\"craven fear\", \"allies in the sky\"); the counter is temperate and taxonomic.\n\n## Documents that are NOT counterarguments (flagged to avoid false pairs)\n\n- `9acd56add6cb973e` (syn_01): \"Religion often emerges from people's fear of death, uncertainty and events they cannot explain… religion is primarily a psychological response to human insecurity rather than a source of objective truth.\" This **agrees with** R1 (fear-origin thesis) and is a near-duplicate/supporting restatement, not a counterargument. It should not be paired as an opponent of R1.\n- No document in the corpus counters R1 (fear-origin thesis) or R4 (indictment of the churches); those reference claims currently have no matching counterargument in `data/documents/`.\n\n## Caveats for the stylist / combiner\n\n- Only two genuine logical conflicts exist in the corpus (R2 ↔ syn_07; R3 ↔ syn_06). Both counterarguments are stylistically *milder* than the Russell text they oppose, so any pairing will be a style mismatch unless the counter is re-voiced.\n- syn_01 must be excluded from counterargument pairing despite topical overlap with R1.; {\"arguments\": [{\"claim\": \"Religion is based primarily and mainly upon fear (terror of the unknown plus a wish for an elder brother protector); fear is the basis of the whole thing.\", \"evidence\": [\"Fear is the basis of the whole thing.\", \"Religion is based, I think, primarily and mainly upon fear.\"], \"style\": \"First-person polemical assertion carrying an aphoristic thesis, with a vivid domestic analogy doing the persuasive work; declarative, unhedged, rhetorically confident rather than evidential.\"}, {\"claim\": \"Fear is the parent of cruelty, and therefore it is no wonder if cruelty and religion have gone hand-in-hand.\", \"evidence\": [\"Fear is the parent of cruelty, and therefore it is no wonder if cruelty and religion has gone hand-in-hand.\"], \"style\": \"Proverb-like causal maxim delivered as self-evident wisdom; compressed, unqualified generalisation stitched to its conclusion by a rhetorical 'no wonder if' segue — assertive, not evidential.\"}, {\"claim\": \"Science has forced its way step by step against the Christian religion and the Churches; science can cure this craven fear; we should stop seeking imaginary supports and allies in the sky.\", \"evidence\": [\"Science has forced its way step by step against the Christian religion, against the Churches.\", \"we should stop seeking imaginary supports and allies in the sky.\"], \"style\": \"Hortatory and emotive: martial/progressive imagery combined with an exhortative first-person-plural 'we should' and loaded epithets ('craven fear', 'imaginary supports', 'allies in the sky').\"}, {\"claim\": \"The churches, in all these centuries, have made the world an unfit place to live.\", \"evidence\": [\"The churches, in all these centuries, have made the world an unfit place to live.\"], \"style\": \"Blunt corporate indictment: a single unqualified declarative attributing centuries of harm to 'the churches'; forensic in form, no hedging.\"}, {\"claim\": \"It is inaccurate to claim religion inherently produces cruelty; although religious institutions have sometimes contributed to violence, religious teachings have also inspired charity, forgiveness and peaceful social movements.\", \"evidence\": [\"Although religious institutions have sometimes contributed to violence, religious teachings have also inspired charity, forgiveness and peaceful social movements.\", \"It is therefore inaccurate to assume that religion inherently produces cruelty simply because some historical religious institutions have supported violent actions.\"], \"style\": \"Concessive and measured: grants the historical premise before rebutting the generalisation with counter-examples; quasi-empirical and balanced, explicitly targeting the inference.\"}, {\"claim\": \"Science, though highly effective at explaining natural phenomena, cannot independently answer every philosophical or ethical question; questions of meaning, moral obligation and human purpose may require non-empirical reflection, so religion and science can serve complementary roles.\", \"evidence\": [\"Science is highly effective at explaining natural phenomena, but it cannot independently answer every philosophical or ethical question.\", \"Questions about the meaning of life, moral obligations and human purpose may require forms of reflection that go beyond empirical investigation.\", \"Religion and science can therefore serve complementary roles.\"], \"style\": \"Conciliatory, scope-delimiting argument: concedes science's explanatory effectiveness, then separates empirical from normative questions and settles on 'complementary roles'; temperate, taxonomic, non-polemical.\"}]}; The report has been assembled and persisted successfully.\n\n## Summary\n\n**Report ID:** `122d3b66-9793-461d-a818-cfbf2e557142`\n\n**Process (low-level mode):**\n- **Deduplicator** confirmed six distinct positions — four Russell arguments (A1–A4) and two counterarguments (A5, A6) — with no genuine duplicates among them, and confirmed syn_01 was correctly excluded as a supporting restatement of the fear-origin thesis.\n- **Stylist** supplied descriptive style labels for all six arguments and assessed both intended counterargument pairs as **MISMATCHES** (Russell's aphoristic/hortatory register vs. the counterarguments' measured/academic register), with re-voicing suggestions.\n\n**Report contents:**\n- **6 arguments** (A1–A6), each with claim, verbatim evidence, style, and source_ids.\n- **4 relations:**\n  - `A5 counterargues A2` (cruelty–religion linkage) — confidence 0.70, style mismatch noted.\n  - `A6 counterargues A3` (science supplants religion) — confidence 0.65, style mismatch noted.\n  - `A2 supports A1` (fear→cruelty extends the fear-origin thesis).\n  - `A3 related_to A4` (both indict institutional religion).\n- **3 findings** documenting Russell's argument set, the two genuine counterarguments (and the unanswered fear-origin/churches claims), and the style-mismatch caveat.\n- **3 sources**, all valid 16-hex document IDs: `86345718047a11df`, `db706645e685eebb`, `5f0d7caf60371d62`.\n\nThe two `counterargues` relations are the benchmark's priority links; both are recorded with the stylist's mismatch verdict embedded in the explanation and reflected in reduced confidence, per the constraint that mismatched pairs be noted.",
+          "duration_ms": 128909.838591
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "task": "Find counterarguments matching arguments in the reference text",
+    "instance_id": "default",
+    "base_seed": 20261130,
+    "num_runs": 1,
+    "variants": {
+      "general-baseline": {
+        "variant": "general-baseline",
+        "config_hash": "a22e831e455f64afddc78816b698aac8fddb2e2ce6765ef6b84b10ab3eee93d5",
+        "experiment_name": "baseline",
+        "succeeded": 1,
+        "failed": 0,
+        "num_runs": 1,
+        "metrics": {
+          "total_duration_ms": {
+            "count": 1,
+            "mean": 29763.728548,
+            "std": null,
+            "min": 29763.728548,
+            "max": 29763.728548
+          },
+          "agent_execution_duration_ms": {
+            "count": 1,
+            "mean": 29718.779517,
+            "std": null,
+            "min": 29718.779517,
+            "max": 29718.779517
+          },
+          "model_calls": {
+            "count": 1,
+            "mean": 10.0,
+            "std": null,
+            "min": 10.0,
+            "max": 10.0
+          },
+          "tool_calls": {
+            "count": 1,
+            "mean": 23.0,
+            "std": null,
+            "min": 23.0,
+            "max": 23.0
+          },
+          "input_tokens": {
+            "count": 1,
+            "mean": 47494.0,
+            "std": null,
+            "min": 47494.0,
+            "max": 47494.0
+          },
+          "output_tokens": {
+            "count": 1,
+            "mean": 5225.0,
+            "std": null,
+            "min": 5225.0,
+            "max": 5225.0
+          },
+          "cache_read_tokens": {
+            "count": 1,
+            "mean": 44928.0,
+            "std": null,
+            "min": 44928.0,
+            "max": 44928.0
+          },
+          "reasoning_tokens": {
+            "count": 1,
+            "mean": 1072.0,
+            "std": null,
+            "min": 1072.0,
+            "max": 1072.0
+          },
+          "total_cost_usd": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "IoU_for_argument_extraction": {
+            "count": 1,
+            "mean": 0.391304347826087,
+            "std": null,
+            "min": 0.391304347826087,
+            "max": 0.391304347826087
+          },
+          "argument_level_precision": {
+            "count": 1,
+            "mean": 0.5625,
+            "std": null,
+            "min": 0.5625,
+            "max": 0.5625
+          },
+          "argument_level_recall": {
+            "count": 1,
+            "mean": 0.5625,
+            "std": null,
+            "min": 0.5625,
+            "max": 0.5625
+          },
+          "argument_level_f1": {
+            "count": 1,
+            "mean": 0.5625,
+            "std": null,
+            "min": 0.5625,
+            "max": 0.5625
+          },
+          "pair_level_precision": {
+            "count": 1,
+            "mean": 0.0,
+            "std": null,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "pair_level_recall": {
+            "count": 1,
+            "mean": 0.0,
+            "std": null,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "pair_level_f1": {
+            "count": 1,
+            "mean": 0.0,
+            "std": null,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "predicted_arguments": {
+            "count": 1,
+            "mean": 16.0,
+            "std": null,
+            "min": 16.0,
+            "max": 16.0
+          },
+          "golden_arguments": {
+            "count": 1,
+            "mean": 16.0,
+            "std": null,
+            "min": 16.0,
+            "max": 16.0
+          },
+          "matched_arguments": {
+            "count": 1,
+            "mean": 9.0,
+            "std": null,
+            "min": 9.0,
+            "max": 9.0
+          },
+          "predicted_pairs": {
+            "count": 1,
+            "mean": 13.0,
+            "std": null,
+            "min": 13.0,
+            "max": 13.0
+          },
+          "golden_pairs": {
+            "count": 1,
+            "mean": 13.0,
+            "std": null,
+            "min": 13.0,
+            "max": 13.0
+          },
+          "matched_pairs": {
+            "count": 1,
+            "mean": 0.0,
+            "std": null,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "success_rate": 1.0,
+        "failure_rate": 0.0
+      },
+      "specific-baseline": {
+        "variant": "specific-baseline",
+        "config_hash": "74d58d65e06884e26b59090235d63f927edc97a9dda9c661bc4291eda6ba901f",
+        "experiment_name": "baseline",
+        "succeeded": 1,
+        "failed": 0,
+        "num_runs": 1,
+        "metrics": {
+          "total_duration_ms": {
+            "count": 1,
+            "mean": 24010.33858,
+            "std": null,
+            "min": 24010.33858,
+            "max": 24010.33858
+          },
+          "agent_execution_duration_ms": {
+            "count": 1,
+            "mean": 23991.576584,
+            "std": null,
+            "min": 23991.576584,
+            "max": 23991.576584
+          },
+          "model_calls": {
+            "count": 1,
+            "mean": 7.0,
+            "std": null,
+            "min": 7.0,
+            "max": 7.0
+          },
+          "tool_calls": {
+            "count": 1,
+            "mean": 17.0,
+            "std": null,
+            "min": 17.0,
+            "max": 17.0
+          },
+          "input_tokens": {
+            "count": 1,
+            "mean": 41826.0,
+            "std": null,
+            "min": 41826.0,
+            "max": 41826.0
+          },
+          "output_tokens": {
+            "count": 1,
+            "mean": 5626.0,
+            "std": null,
+            "min": 5626.0,
+            "max": 5626.0
+          },
+          "cache_read_tokens": {
+            "count": 1,
+            "mean": 40576.0,
+            "std": null,
+            "min": 40576.0,
+            "max": 40576.0
+          },
+          "reasoning_tokens": {
+            "count": 1,
+            "mean": 1869.0,
+            "std": null,
+            "min": 1869.0,
+            "max": 1869.0
+          },
+          "total_cost_usd": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "IoU_for_argument_extraction": {
+            "count": 1,
+            "mean": 0.4090909090909091,
+            "std": null,
+            "min": 0.4090909090909091,
+            "max": 0.4090909090909091
+          },
+          "argument_level_precision": {
+            "count": 1,
+            "mean": 0.6,
+            "std": null,
+            "min": 0.6,
+            "max": 0.6
+          },
+          "argument_level_recall": {
+            "count": 1,
+            "mean": 0.5625,
+            "std": null,
+            "min": 0.5625,
+            "max": 0.5625
+          },
+          "argument_level_f1": {
+            "count": 1,
+            "mean": 0.5806451612903225,
+            "std": null,
+            "min": 0.5806451612903225,
+            "max": 0.5806451612903225
+          },
+          "pair_level_precision": {
+            "count": 1,
+            "mean": 0.0,
+            "std": null,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "pair_level_recall": {
+            "count": 1,
+            "mean": 0.0,
+            "std": null,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "pair_level_f1": {
+            "count": 1,
+            "mean": 0.0,
+            "std": null,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "predicted_arguments": {
+            "count": 1,
+            "mean": 15.0,
+            "std": null,
+            "min": 15.0,
+            "max": 15.0
+          },
+          "golden_arguments": {
+            "count": 1,
+            "mean": 16.0,
+            "std": null,
+            "min": 16.0,
+            "max": 16.0
+          },
+          "matched_arguments": {
+            "count": 1,
+            "mean": 9.0,
+            "std": null,
+            "min": 9.0,
+            "max": 9.0
+          },
+          "predicted_pairs": {
+            "count": 1,
+            "mean": 17.0,
+            "std": null,
+            "min": 17.0,
+            "max": 17.0
+          },
+          "golden_pairs": {
+            "count": 1,
+            "mean": 13.0,
+            "std": null,
+            "min": 13.0,
+            "max": 13.0
+          },
+          "matched_pairs": {
+            "count": 1,
+            "mean": 0.0,
+            "std": null,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "success_rate": 1.0,
+        "failure_rate": 0.0
+      },
+      "general-high-level": {
+        "variant": "general-high-level",
+        "config_hash": "f3d4ca2b3c5cbcb8cd9d2b0983ac3e9f5137d7b751e3b345038969aba36f91cb",
+        "experiment_name": "high_level",
+        "succeeded": 0,
+        "failed": 1,
+        "num_runs": 1,
+        "metrics": {
+          "total_duration_ms": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "agent_execution_duration_ms": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "model_calls": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "tool_calls": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "input_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "output_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "cache_read_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "reasoning_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "total_cost_usd": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "IoU_for_argument_extraction": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "argument_level_precision": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "argument_level_recall": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "argument_level_f1": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "pair_level_precision": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "pair_level_recall": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "pair_level_f1": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "predicted_arguments": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "golden_arguments": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "matched_arguments": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "predicted_pairs": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "golden_pairs": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "matched_pairs": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          }
+        },
+        "success_rate": 0.0,
+        "failure_rate": 1.0
+      },
+      "specific-high-level": {
+        "variant": "specific-high-level",
+        "config_hash": "bbf18a50d155e9e23d2e0c3733dbc2e97504eab12bbbff73ee47e1f18880ba52",
+        "experiment_name": "high_level",
+        "succeeded": 0,
+        "failed": 1,
+        "num_runs": 1,
+        "metrics": {
+          "total_duration_ms": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "agent_execution_duration_ms": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "model_calls": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "tool_calls": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "input_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "output_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "cache_read_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "reasoning_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "total_cost_usd": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "IoU_for_argument_extraction": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "argument_level_precision": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "argument_level_recall": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "argument_level_f1": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "pair_level_precision": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "pair_level_recall": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "pair_level_f1": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "predicted_arguments": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "golden_arguments": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "matched_arguments": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "predicted_pairs": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "golden_pairs": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "matched_pairs": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          }
+        },
+        "success_rate": 0.0,
+        "failure_rate": 1.0
+      },
+      "general-low-level": {
+        "variant": "general-low-level",
+        "config_hash": "0cc42390e6680bb4462c4f14b70b16d87c87d2f714b2864c043270c4d45771fb",
+        "experiment_name": "low_level",
+        "succeeded": 0,
+        "failed": 1,
+        "num_runs": 1,
+        "metrics": {
+          "total_duration_ms": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "agent_execution_duration_ms": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "model_calls": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "tool_calls": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "input_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "output_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "cache_read_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "reasoning_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "total_cost_usd": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "IoU_for_argument_extraction": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "argument_level_precision": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "argument_level_recall": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "argument_level_f1": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "pair_level_precision": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "pair_level_recall": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "pair_level_f1": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "predicted_arguments": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "golden_arguments": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "matched_arguments": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "predicted_pairs": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "golden_pairs": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "matched_pairs": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          }
+        },
+        "success_rate": 0.0,
+        "failure_rate": 1.0
+      },
+      "specific-low-level": {
+        "variant": "specific-low-level",
+        "config_hash": "79ad6bbc76aeee26b51205e64695abf8a71cbceb6c9c30e3b40117e13c8a206e",
+        "experiment_name": "low_level",
+        "succeeded": 0,
+        "failed": 1,
+        "num_runs": 1,
+        "metrics": {
+          "total_duration_ms": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "agent_execution_duration_ms": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "model_calls": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "tool_calls": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "input_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "output_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "cache_read_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "reasoning_tokens": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "total_cost_usd": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "IoU_for_argument_extraction": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "argument_level_precision": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "argument_level_recall": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "argument_level_f1": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "pair_level_precision": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "pair_level_recall": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "pair_level_f1": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "predicted_arguments": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "golden_arguments": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "matched_arguments": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "predicted_pairs": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "golden_pairs": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          },
+          "matched_pairs": {
+            "count": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null
+          }
+        },
+        "success_rate": 0.0,
+        "failure_rate": 1.0
+      }
+    },
+    "rankings": {
+      "by_cost": [],
+      "by_duration": [
+        "specific-baseline",
+        "general-baseline"
+      ],
+      "by_argument_level_f1": [
+        "specific-baseline",
+        "general-baseline"
+      ],
+      "by_pair_level_f1": [
+        "general-baseline",
+        "specific-baseline"
+      ]
+    },
+    "metric_match_mode": "fuzzy",
+    "golden_dataset_version": "1.0.0",
+    "golden_dataset_path": "/home/igor/agentic-baseline/data/golden_dataset/argument-annotations.json"
+  }
+}
