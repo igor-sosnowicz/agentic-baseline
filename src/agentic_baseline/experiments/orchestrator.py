@@ -81,9 +81,13 @@ from agentic_baseline.experiments.schemas import (
     VariantResult,
     VariantSpec,
 )
-from agentic_baseline.monitoring.callbacks import ExperimentCallbackHandler
+from agentic_baseline.monitoring.callbacks import (
+    ExperimentCallbackHandler,
+    _aggregate_cost_source,
+)
 from agentic_baseline.monitoring.context import RunContext
 from agentic_baseline.monitoring.events import EventLogger
+from agentic_baseline.monitoring.pricing import PRICING_SOURCE, PRICING_VERSION
 from agentic_baseline.monitoring.storage import save_json
 from agentic_baseline.reporting.schemas import Report
 from agentic_baseline.workflow.delegation import RECURSION_LIMIT
@@ -515,6 +519,8 @@ def _aggregate_metrics_from_events(events_path: Path) -> dict:
     cache_known = 0
     reasoning_known = 0
     cost_complete = True
+    cost_by_model: dict[str, float] = {}
+    cost_sources: set[str] = set()
 
     empty = {
         "model_calls": 0,
@@ -524,6 +530,11 @@ def _aggregate_metrics_from_events(events_path: Path) -> dict:
         "cache_read_tokens": None,
         "reasoning_tokens": None,
         "total_cost_usd": None,
+        "cost_complete": False,
+        "cost_source": "unknown",
+        "cost_by_model": {},
+        "pricing_version": PRICING_VERSION,
+        "pricing_source": PRICING_SOURCE,
     }
 
     if not events_path.is_file():
@@ -574,6 +585,13 @@ def _aggregate_metrics_from_events(events_path: Path) -> dict:
                         cost_complete = False
                     else:
                         total_cost_usd += cost
+                        model = event.get("model") or "unknown"
+                        cost_by_model[model] = (
+                            cost_by_model.get(model, 0.0) + cost
+                        )
+                    cost_source = event.get("cost_source")
+                    if isinstance(cost_source, str):
+                        cost_sources.add(cost_source)
                 elif event_type == "tool_end":
                     tool_calls += 1
     except OSError:
@@ -591,6 +609,11 @@ def _aggregate_metrics_from_events(events_path: Path) -> dict:
         "cache_read_tokens": total_cache_tokens if cache_known == model_calls else None,
         "reasoning_tokens": total_reasoning_tokens if reasoning_known == model_calls else None,
         "total_cost_usd": total_cost_usd if cost_complete else None,
+        "cost_complete": cost_complete and model_calls > 0,
+        "cost_source": _aggregate_cost_source(cost_sources),
+        "cost_by_model": cost_by_model,
+        "pricing_version": PRICING_VERSION,
+        "pricing_source": PRICING_SOURCE,
     }
 
 

@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from agentic_baseline.experiments.orchestrator import (
     _aggregate_metrics_from_events,
 )
@@ -108,3 +110,48 @@ def test_aggregate_missing_file_returns_empty(tmp_path: Path) -> None:
     metrics = _aggregate_metrics_from_events(tmp_path / "missing.jsonl")
     assert metrics["model_calls"] == 0
     assert metrics["tool_calls"] == 0
+    assert metrics["total_cost_usd"] is None
+    assert metrics["cost_complete"] is False
+    assert metrics["cost_source"] == "unknown"
+    assert metrics["cost_by_model"] == {}
+
+
+def test_aggregate_attributes_cost_per_model(tmp_path: Path) -> None:
+    events_path = _write_events(
+        tmp_path / "events.jsonl",
+        [
+            {
+                "event_type": "model_end",
+                "model": "model-a",
+                "usage": {"input_tokens": 1_000_000, "output_tokens": 0},
+                "cost": 1.0,
+                "cost_source": "pricing_table",
+            },
+            {
+                "event_type": "model_end",
+                "model": "model-b",
+                "usage": {"input_tokens": 0, "output_tokens": 1_000_000},
+                "cost": 2.0,
+                "cost_source": "pricing_table",
+            },
+            {
+                "event_type": "model_end",
+                "model": "model-a",
+                "usage": {"input_tokens": 500_000, "output_tokens": 0},
+                "cost": 0.5,
+                "cost_source": "pricing_table",
+            },
+            {"event_type": "tool_end"},
+        ],
+    )
+
+    metrics = _aggregate_metrics_from_events(events_path)
+
+    assert metrics["model_calls"] == 3
+    assert metrics["total_cost_usd"] == pytest.approx(3.5)
+    assert metrics["cost_complete"] is True
+    assert metrics["cost_source"] == "pricing_table"
+    assert metrics["cost_by_model"] == {
+        "model-a": pytest.approx(1.5),
+        "model-b": pytest.approx(2.0),
+    }
