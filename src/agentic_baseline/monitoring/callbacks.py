@@ -6,7 +6,11 @@ from langchain_core.callbacks import BaseCallbackHandler
 
 from agentic_baseline.monitoring.context import RunContext
 from agentic_baseline.monitoring.events import EventLogger
-from agentic_baseline.monitoring.pricing import calculate_cost
+from agentic_baseline.monitoring.pricing import (
+    PRICING_SOURCE,
+    PRICING_VERSION,
+    calculate_cost,
+)
 
 
 def _scalarize_usage_value(value: Any) -> Any:
@@ -56,6 +60,19 @@ def _first_provider_cost(*sources: Any) -> float | None:
             return cost
 
     return None
+
+
+def _aggregate_cost_source(sources: set[str]) -> str:
+    """Collapse per-call cost sources into a single run-level label."""
+    if not sources:
+        return "unknown"
+    if sources == {"pricing_table"}:
+        return "pricing_table"
+    if sources == {"provider"}:
+        return "provider"
+    if sources == {"unknown"}:
+        return "unknown"
+    return "mixed"
 
 
 def extract_usage(response: Any) -> dict:
@@ -180,6 +197,12 @@ class ExperimentCallbackHandler(BaseCallbackHandler):
         self.total_cost_usd = 0.0
         self.cost_is_complete = True
 
+        # Per-model cost attribution and cost provenance.
+        self.cost_by_model: dict[str, float] = {}
+        self.cost_sources: set[str] = set()
+        self.pricing_version = PRICING_VERSION
+        self.pricing_source = PRICING_SOURCE
+
     def on_llm_start(
         self,
         serialized: dict | None,
@@ -220,7 +243,7 @@ class ExperimentCallbackHandler(BaseCallbackHandler):
                 else None
             )
 
-            usage, cost = self.record_usage(response)
+            usage, cost, cost_source = self.record_usage(response)
 
             self.logger.log(
                 "model_end",
@@ -231,8 +254,10 @@ class ExperimentCallbackHandler(BaseCallbackHandler):
                 parent_run_id=(
                     str(parent_run_id) if parent_run_id else None
                 ),
+                model=self.model_name,
                 usage=usage,
                 cost=cost,
+                cost_source=cost_source,
                 generations=str(response.generations),
                 duration_ms=duration_ms,
             )
@@ -413,20 +438,46 @@ class ExperimentCallbackHandler(BaseCallbackHandler):
                 self.total_reasoning_tokens += reasoning_tokens
                 self.known_reasoning_tokens += 1
 
-            cost = _sanitize_cost(usage.get("cost"))
+            cost = calculate_cost(
+                usage=usage,
+                model=self.model_name,
+            )
+            # Paid list prices are authoritative: cost a run at paid rates even
+            # if the actual call was free / promotional.
+            cost_source: str | None = (
+                "pricing_table" if cost is not None else None
+            )
 
             if cost is None:
-                cost = calculate_cost(
-                    usage=usage,
-                    model=self.model_name,
+                # Fall back to the provider-reported cost only when paid
+                # prices are unavailable for this model. Treat a provider
+                # cost of 0.0 as unknown: providers often report 0 when they
+                # don't actually know the cost, and we never trust $0.00.
+                provider_cost = _sanitize_cost(usage.get("cost"))
+                if provider_cost is not None and provider_cost > 0:
+                    cost = provider_cost
+                    cost_source = "provider"
+                else:
+                    cost_source = "unknown"
+                    self.cost_is_complete = False
+
+            if cost is not None:
+                self.total_cost_usd += cost
+                model_key = self.model_name or "unknown"
+                self.cost_by_model[model_key] = (
+                    self.cost_by_model.get(model_key, 0.0) + cost
                 )
 
-            if cost is None:
-                self.cost_is_complete = False
-            else:
-                self.total_cost_usd += cost
+            # Record the provenance of every call, priced or not, so the
+            # run-level cost_source reflects whether any call was unpriceable.
+            if cost_source is not None:
+                self.cost_sources.add(cost_source)
 
-            return usage, cost
+            # Stamp the authoritative cost onto the usage payload so events
+            # and callers see the cost actually used for totals.
+            usage["cost"] = cost
+
+            return usage, cost, cost_source
         except Exception:
             # Never let metric processing crash the callback.
             return (
@@ -475,4 +526,9 @@ class ExperimentCallbackHandler(BaseCallbackHandler):
                 if self.cost_is_complete and self.model_calls > 0
                 else None
             ),
+            "cost_complete": self.cost_is_complete,
+            "cost_source": _aggregate_cost_source(self.cost_sources),
+            "cost_by_model": self.cost_by_model,
+            "pricing_version": self.pricing_version,
+            "pricing_source": self.pricing_source,
         }
