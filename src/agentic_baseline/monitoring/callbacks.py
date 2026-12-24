@@ -1,3 +1,4 @@
+import math
 import time
 from typing import Any
 
@@ -8,6 +9,55 @@ from agentic_baseline.monitoring.events import EventLogger
 from agentic_baseline.monitoring.pricing import calculate_cost
 
 
+def _scalarize_usage_value(value: Any) -> Any:
+    """Ensure a usage value is a scalar (a number or None).
+
+    Metadata from OpenRouter can contain lists or dicts where a token count
+    is expected. Those cannot be used in arithmetic and are normalized to 0.
+    """
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return 0
+    return value
+
+
+def _sanitize_usage(usage: dict) -> dict:
+    """Return a copy of ``usage`` where every value is a scalar."""
+    return {key: _scalarize_usage_value(value) for key, value in usage.items()}
+
+
+def _sanitize_cost(value: Any) -> float | None:
+    """Return a provider-reported cost as a finite, non-negative float.
+
+    Unlike token counts, a malformed cost must not be coerced to ``0``: that
+    would report a free call instead of an unknown one. Any value that is not
+    a real number (strings, lists, booleans, NaN/infinity, negatives) is
+    treated as absent.
+    """
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+
+    cost = float(value)
+    if not math.isfinite(cost) or cost < 0:
+        return None
+
+    return cost
+
+
+def _first_provider_cost(*sources: Any) -> float | None:
+    """Return the first usable ``cost`` from candidate usage payloads."""
+    for source in sources:
+        if not isinstance(source, dict):
+            continue
+
+        cost = _sanitize_cost(source.get("cost"))
+        if cost is not None:
+            return cost
+
+    return None
+
+
 def extract_usage(response: Any) -> dict:
     usage = {
         "input_tokens": None,
@@ -15,62 +65,84 @@ def extract_usage(response: Any) -> dict:
         "total_tokens": None,
         "cache_read_tokens": None,
         "reasoning_tokens": None,
+        "cost": None,
     }
 
-    for generation_list in getattr(response, "generations", []):
-        for generation in generation_list:
-            message = getattr(generation, "message", None)
+    try:
+        # ``response.generations`` may be missing or non-iterable on
+        # malformed OpenRouter responses; both cases are handled here.
+        for generation_list in getattr(response, "generations", []):
+            for generation in generation_list:
+                message = getattr(generation, "message", None)
 
-            if message is None:
-                continue
+                if message is None:
+                    continue
 
-            metadata = getattr(message, "usage_metadata", None) or {}
-            response_metadata = (
-                getattr(message, "response_metadata", None) or {}
-            )
+                metadata = getattr(message, "usage_metadata", None)
+                if not isinstance(metadata, dict):
+                    metadata = {}
 
-            token_usage = (
-                response_metadata.get("token_usage")
-                or response_metadata.get("usage")
-                or {}
-            )
+                response_metadata = getattr(message, "response_metadata", None)
+                if not isinstance(response_metadata, dict):
+                    response_metadata = {}
 
-            usage["input_tokens"] = (
-                metadata.get("input_tokens")
-                if metadata.get("input_tokens") is not None
-                else token_usage.get("prompt_tokens")
-            )
+                token_usage = (
+                    response_metadata.get("token_usage")
+                    or response_metadata.get("usage")
+                    or {}
+                )
+                if not isinstance(token_usage, dict):
+                    token_usage = {}
 
-            usage["output_tokens"] = (
-                metadata.get("output_tokens")
-                if metadata.get("output_tokens") is not None
-                else token_usage.get("completion_tokens")
-            )
+                usage["input_tokens"] = (
+                    metadata.get("input_tokens")
+                    if metadata.get("input_tokens") is not None
+                    else token_usage.get("prompt_tokens")
+                )
 
-            usage["total_tokens"] = (
-                metadata.get("total_tokens")
-                if metadata.get("total_tokens") is not None
-                else token_usage.get("total_tokens")
-            )
+                usage["output_tokens"] = (
+                    metadata.get("output_tokens")
+                    if metadata.get("output_tokens") is not None
+                    else token_usage.get("completion_tokens")
+                )
 
-            input_details = metadata.get("input_token_details") or {}
-            output_details = metadata.get("output_token_details") or {}
+                usage["total_tokens"] = (
+                    metadata.get("total_tokens")
+                    if metadata.get("total_tokens") is not None
+                    else token_usage.get("total_tokens")
+                )
 
-            usage["cache_read_tokens"] = (
-                input_details.get("cache_read")
-                or input_details.get("cache_read_tokens")
-                or token_usage.get("cached_tokens")
-            )
+                input_details = metadata.get("input_token_details") or {}
+                if not isinstance(input_details, dict):
+                    input_details = {}
 
-            usage["reasoning_tokens"] = (
-                output_details.get("reasoning")
-                or output_details.get("reasoning_tokens")
-                or token_usage.get("reasoning_tokens")
-            )
+                output_details = metadata.get("output_token_details") or {}
+                if not isinstance(output_details, dict):
+                    output_details = {}
 
-            return usage
+                usage["cache_read_tokens"] = (
+                    input_details.get("cache_read")
+                    or input_details.get("cache_read_tokens")
+                    or token_usage.get("cached_tokens")
+                )
 
-    return usage
+                usage["reasoning_tokens"] = (
+                    output_details.get("reasoning")
+                    or output_details.get("reasoning_tokens")
+                    or token_usage.get("reasoning_tokens")
+                )
+
+                usage["cost"] = _first_provider_cost(
+                    response_metadata.get("usage"),
+                    response_metadata.get("token_usage"),
+                    metadata,
+                )
+
+                return _sanitize_usage(usage)
+    except Exception:
+        return _sanitize_usage(usage)
+
+    return _sanitize_usage(usage)
 
 
 class ExperimentCallbackHandler(BaseCallbackHandler):
@@ -92,7 +164,9 @@ class ExperimentCallbackHandler(BaseCallbackHandler):
         self.model_calls = 0
         self.tool_calls = 0
 
-        self.model_name = model_name
+        self.model_name = (
+            model_name[0] if isinstance(model_name, list) else model_name
+        )
         self.total_input_tokens = 0
         self.total_output_tokens = 0
         self.total_cache_tokens = 0
@@ -137,30 +211,34 @@ class ExperimentCallbackHandler(BaseCallbackHandler):
         parent_run_id: Any = None,
         **kwargs,
     ) -> None:
-        start = self.started.pop(run_id, None)
+        try:
+            start = self.started.pop(run_id, None)
 
-        duration_ms = (
-            (time.perf_counter_ns() - start) / 1_000_000
-            if start is not None
-            else None
-        )
+            duration_ms = (
+                (time.perf_counter_ns() - start) / 1_000_000
+                if start is not None
+                else None
+            )
 
-        usage, cost = self.record_usage(response)
+            usage, cost = self.record_usage(response)
 
-        self.logger.log(
-            "model_end",
-            run_id=self.context.run_id,
-            trace_id=self.context.trace_id,
-            agent_id=self.agent_id,
-            callback_run_id=str(run_id),
-            parent_run_id=(
-                str(parent_run_id) if parent_run_id else None
-            ),
-            usage=usage,
-            cost=cost,
-            generations=str(response.generations),
-            duration_ms=duration_ms,
-        )
+            self.logger.log(
+                "model_end",
+                run_id=self.context.run_id,
+                trace_id=self.context.trace_id,
+                agent_id=self.agent_id,
+                callback_run_id=str(run_id),
+                parent_run_id=(
+                    str(parent_run_id) if parent_run_id else None
+                ),
+                usage=usage,
+                cost=cost,
+                generations=str(response.generations),
+                duration_ms=duration_ms,
+            )
+        except Exception as exc:
+            self._log_model_error(run_id, exc, parent_run_id)
+            return
 
     def on_llm_error(
         self,
@@ -170,21 +248,46 @@ class ExperimentCallbackHandler(BaseCallbackHandler):
         parent_run_id: Any = None,
         **kwargs,
     ) -> None:
-        start = self.started.pop(run_id, None)
+        try:
+            start = self.started.pop(run_id, None)
 
-        self.logger.log(
-            "model_error",
-            run_id=self.context.run_id,
-            agent_id=self.agent_id,
-            callback_run_id=str(run_id),
-            error_type=type(error).__name__,
-            error=str(error),
-            duration_ms=(
-                (time.perf_counter_ns() - start) / 1_000_000
-                if start is not None
-                else None
-            ),
-        )
+            self.logger.log(
+                "model_error",
+                run_id=self.context.run_id,
+                agent_id=self.agent_id,
+                callback_run_id=str(run_id),
+                parent_run_id=str(parent_run_id) if parent_run_id else None,
+                error_type=type(error).__name__,
+                error=str(error),
+                duration_ms=(
+                    (time.perf_counter_ns() - start) / 1_000_000
+                    if start is not None
+                    else None
+                ),
+            )
+        except Exception as exc:
+            self._log_model_error(run_id, exc, parent_run_id)
+            return
+
+    def _log_model_error(
+        self,
+        run_id: Any,
+        exc: Exception,
+        parent_run_id: Any = None,
+    ) -> None:
+        """Best-effort logging of an internal failure; never raises."""
+        try:
+            self.logger.log(
+                "model_error",
+                run_id=self.context.run_id,
+                agent_id=self.agent_id,
+                callback_run_id=str(run_id),
+                parent_run_id=str(parent_run_id) if parent_run_id else None,
+                error_type=type(exc).__name__,
+                error=str(exc),
+            )
+        except Exception:
+            pass
 
     def on_tool_start(
         self,
@@ -286,40 +389,57 @@ class ExperimentCallbackHandler(BaseCallbackHandler):
         )
 
     def record_usage(self, response: Any) -> tuple[dict, float | None]:
-        usage = extract_usage(response)
+        try:
+            usage = extract_usage(response)
 
-        input_tokens = usage["input_tokens"]
-        output_tokens = usage["output_tokens"]
-        cache_tokens = usage["cache_read_tokens"]
-        reasoning_tokens = usage["reasoning_tokens"]
+            input_tokens = usage["input_tokens"]
+            output_tokens = usage["output_tokens"]
+            cache_tokens = usage["cache_read_tokens"]
+            reasoning_tokens = usage["reasoning_tokens"]
 
-        if input_tokens is not None:
-            self.total_input_tokens += input_tokens
-            self.known_input_tokens += 1
+            if input_tokens is not None:
+                self.total_input_tokens += input_tokens
+                self.known_input_tokens += 1
 
-        if output_tokens is not None:
-            self.total_output_tokens += output_tokens
-            self.known_output_tokens += 1
+            if output_tokens is not None:
+                self.total_output_tokens += output_tokens
+                self.known_output_tokens += 1
 
-        if cache_tokens is not None:
-            self.total_cache_tokens += cache_tokens
-            self.known_cache_tokens += 1
+            if cache_tokens is not None:
+                self.total_cache_tokens += cache_tokens
+                self.known_cache_tokens += 1
 
-        if reasoning_tokens is not None:
-            self.total_reasoning_tokens += reasoning_tokens
-            self.known_reasoning_tokens += 1
+            if reasoning_tokens is not None:
+                self.total_reasoning_tokens += reasoning_tokens
+                self.known_reasoning_tokens += 1
 
-        cost = calculate_cost(
-            usage=usage,
-            model=self.model_name,
-        )
+            cost = _sanitize_cost(usage.get("cost"))
 
-        if cost is None:
-            self.cost_is_complete = False
-        else:
-            self.total_cost_usd += cost
+            if cost is None:
+                cost = calculate_cost(
+                    usage=usage,
+                    model=self.model_name,
+                )
 
-        return usage, cost
+            if cost is None:
+                self.cost_is_complete = False
+            else:
+                self.total_cost_usd += cost
+
+            return usage, cost
+        except Exception:
+            # Never let metric processing crash the callback.
+            return (
+                {
+                    "input_tokens": None,
+                    "output_tokens": None,
+                    "total_tokens": None,
+                    "cache_read_tokens": None,
+                    "reasoning_tokens": None,
+                    "cost": None,
+                },
+                None,
+            )
 
     def get_metrics(self) -> dict:
         return {

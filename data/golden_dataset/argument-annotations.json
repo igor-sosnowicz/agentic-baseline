@@ -1,0 +1,142 @@
+{
+  "version": "1.0.0",
+  "documents": [
+    {
+      "title": "000",
+      "text": "Religion is based, I think, primarily and mainly upon fear. It is partly the terror of the unknown, and partly, as I have said, the wish to feel that you have a kind of elder brother who will stand by you in all your troubles and disputes. Fear is the basis of the whole thing—fear of the mysterious, fear of defeat, fear of death. Fear is the parent of cruelty, and therefore it is no wonder if cruelty and religion has gone hand-in-hand. It is because fear is at the basis of those two things. In this world we can now begin a little to understand things, and a little to master them by help of science, which has forced its way step by step against the Christian religion, against the Churches, and against the opposition of all the old precepts. Science can help us to get over this craven fear in which mankind has lived for so many generations. Science can teach us, and I think our own hearts can teach us, no longer to look round for imaginary supports, no longer to invent allies in the sky, but rather to look to our own efforts here below to make this world a fit place to live in, instead of the sort of place that the churches in all these centuries have made it.",
+      "source": "https://users.drew.edu/~jlenz/whynot.html"
+    },
+    {
+      "title": "syn_01",
+      "text": "Religion often emerges from people's fear of death, uncertainty and events they cannot explain. Instead of accepting that some things remain unknown, people create supernatural explanations that provide emotional comfort. This suggests that religion is primarily a psychological response to human insecurity rather than a source of objective truth."
+    },
+    {
+      "title": "syn_06",
+      "text": "Science is highly effective at explaining natural phenomena, but it cannot independently answer every philosophical or ethical question. Questions about the meaning of life, moral obligations and human purpose may require forms of reflection that go beyond empirical investigation. Religion and science can therefore serve complementary roles."
+    },
+    {
+      "title": "syn_07",
+      "text": "Although religious institutions have sometimes contributed to violence, religious teachings have also inspired charity, forgiveness and peaceful social movements. It is therefore inaccurate to assume that religion inherently produces cruelty simply because some historical religious institutions have supported violent actions."
+    }
+  ],
+  "arguments": [
+    {
+      "id": 1,
+      "claim": {
+        "text": "Religion is primarily rooted in fear: fear of the unknown, of defeat and of death."
+      },
+      "evidence": [
+        {
+          "text": "Religion is based, I think, primarily and mainly upon fear."
+        },
+        {
+          "text": "It is partly the terror of the unknown, and partly, as I have said, the wish to feel that you have a kind of elder brother who will stand by you in all your troubles and disputes."
+        },
+        {
+          "text": "Fear is the basis of the whole thing—fear of the mysterious, fear of defeat, fear of death."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "claim": {
+        "text": "Fear is the common root of both cruelty and religion, which explains why the two have gone hand in hand."
+      },
+      "evidence": [
+        {
+          "text": "Fear is the parent of cruelty, and therefore it is no wonder if cruelty and religion has gone hand-in-hand."
+        },
+        {
+          "text": "It is because fear is at the basis of those two things."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "claim": {
+        "text": "Science has advanced against the Christian religion and the Churches, and it can free humanity from its inherited craven fear."
+      },
+      "evidence": [
+        {
+          "text": "In this world we can now begin a little to understand things, and a little to master them by help of science, which has forced its way step by step against the Christian religion, against the Churches, and against the opposition of all the old precepts."
+        },
+        {
+          "text": "Science can help us to get over this craven fear in which mankind has lived for so many generations."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "claim": {
+        "text": "People should abandon imaginary supports and allies in the sky and rely on their own efforts to improve this world."
+      },
+      "evidence": [
+        {
+          "text": "Science can teach us, and I think our own hearts can teach us, no longer to look round for imaginary supports, no longer to invent allies in the sky, but rather to look to our own efforts here below to make this world a fit place to live in, instead of the sort of place that the churches in all these centuries have made it."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "claim": {
+        "text": "Religion is not inherently cruel, even though some religious institutions have supported violence."
+      },
+      "evidence": [
+        {
+          "text": "Although religious institutions have sometimes contributed to violence, religious teachings have also inspired charity, forgiveness and peaceful social movements."
+        },
+        {
+          "text": "It is therefore inaccurate to assume that religion inherently produces cruelty simply because some historical religious institutions have supported violent actions."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "claim": {
+        "text": "Science and religion have complementary roles because science cannot answer every philosophical or ethical question."
+      },
+      "evidence": [
+        {
+          "text": "Science is highly effective at explaining natural phenomena, but it cannot independently answer every philosophical or ethical question."
+        },
+        {
+          "text": "Questions about the meaning of life, moral obligations and human purpose may require forms of reflection that go beyond empirical investigation."
+        },
+        {
+          "text": "Religion and science can therefore serve complementary roles."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "claim": {
+        "text": "Religion is primarily a psychological response to human insecurity rather than a source of objective truth."
+      },
+      "evidence": [
+        {
+          "text": "Religion often emerges from people's fear of death, uncertainty and events they cannot explain."
+        },
+        {
+          "text": "Instead of accepting that some things remain unknown, people create supernatural explanations that provide emotional comfort."
+        },
+        {
+          "text": "This suggests that religion is primarily a psychological response to human insecurity rather than a source of objective truth."
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "a": 5,
+      "b": 2
+    },
+    {
+      "a": 6,
+      "b": 3
+    },
+    {
+      "a": 6,
+      "b": 4
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "experiment_id": "specific-high-level",
+  "run_id": "cf293cf9-99fc-4022-899f-710d0e18cfed",
+  "trace_id": "f405539f-6668-4b7d-9cb2-a3c4d1aab932",
+  "instance_id": "default",
+  "variant": "specific-high-level",
+  "run_index": 0,
+  "seed": 2910276254,
+  "base_seed": 20261202,
+  "config_hash": "bbf18a50d155e9e23d2e0c3733dbc2e97504eab12bbbff73ee47e1f18880ba52",
+  "task": "Find counterarguments matching arguments in the reference text",
+  "answer": "Report saved (`c6924a50-cdbe-4f89-ae83-ee3f0c4ad143`).\n\n**What was assembled**\n\n- **Reference arguments** (from `000.txt`, Russell's *Why I Am Not a Christian*): A1 religion rests on fear; A2 fear is the parent of cruelty, so cruelty and religion go hand-in-hand; A3 science can dispel craven fear and \"allies in the sky\". These carry no `source_ids` because the reference document's `document_id` was not present in the retrieved state — no ID was invented.\n- **Counterarguments**: A4 (`db706645e685eebb`, concessive/balanced) counterargues A2; A5 (`5f0d7caf60371d62`, conciliatory/moderate) counterargues A3 and, more weakly, A1.\n- **Supporting argument**: A6 (`9acd56add6cb973e`, explanatory/naturalistic) supports A1 and was deliberately *not* paired as a counterargument.\n- **Relations**: 3 × `counterargues`, 1 × `supports`, 1 × `related_to`; no self-relations, no duplicate (source, target, type) triples.\n- **Style matching**: both counterarguments are logically direct but stylistically more measured than the polemical reference, so the pairs are flagged as partial matches in the findings and reflected in confidences (0.85, 0.85, 0.6) rather than treated as clean style-matched pairs.",
+  "status": "ok",
+  "final_report": {
+    "report_id": "c6924a50-cdbe-4f89-ae83-ee3f0c4ad143",
+    "file_path": "/home/igor/agentic-baseline/data/reports/c6924a50-cdbe-4f89-ae83-ee3f0c4ad143.json"
+  },
+  "report_answer": "Report saved (`c6924a50-cdbe-4f89-ae83-ee3f0c4ad143`).\n\n**What was assembled**\n\n- **Reference arguments** (from `000.txt`, Russell's *Why I Am Not a Christian*): A1 religion rests on fear; A2 fear is the parent of cruelty, so cruelty and religion go hand-in-hand; A3 science can dispel craven fear and \"allies in the sky\". These carry no `source_ids` because the reference document's `document_id` was not present in the retrieved state — no ID was invented.\n- **Counterarguments**: A4 (`db706645e685eebb`, concessive/balanced) counterargues A2; A5 (`5f0d7caf60371d62`, conciliatory/moderate) counterargues A3 and, more weakly, A1.\n- **Supporting argument**: A6 (`9acd56add6cb973e`, explanatory/naturalistic) supports A1 and was deliberately *not* paired as a counterargument.\n- **Relations**: 3 × `counterargues`, 1 × `supports`, 1 × `related_to`; no self-relations, no duplicate (source, target, type) triples.\n- **Style matching**: both counterarguments are logically direct but stylistically more measured than the polemical reference, so the pairs are flagged as partial matches in the findings and reflected in confidences (0.85, 0.85, 0.6) rather than treated as clean style-matched pairs.",
+  "report_id": "c6924a50-cdbe-4f89-ae83-ee3f0c4ad143",
+  "report_path": "/home/igor/agentic-baseline/data/reports/c6924a50-cdbe-4f89-ae83-ee3f0c4ad143.json",
+  "benchmark_status": "evaluated",
+  "benchmark_metrics": {
+    "IoU_for_argument_extraction": 0.5263157894736842,
+    "argument_level_precision": 0.7692307692307693,
+    "argument_level_recall": 0.625,
+    "argument_level_f1": 0.6896551724137931,
+    "pair_level_precision": 0.0,
+    "pair_level_recall": 0.0,
+    "pair_level_f1": 0.0,
+    "predicted_arguments": 13,
+    "golden_arguments": 16,
+    "matched_arguments": 10,
+    "predicted_pairs": 14,
+    "golden_pairs": 13,
+    "matched_pairs": 0
+  },
+  "benchmark_match_mode": "fuzzy",
+  "golden_dataset_version": "1.0.0"
+}

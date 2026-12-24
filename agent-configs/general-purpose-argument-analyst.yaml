@@ -1,0 +1,12 @@
+name: general-purpose-argument-analyst
+model_provider:
+  - openrouter
+  - google
+model:
+  - deepseek/deepseek-v4.1-flash-1017
+  - gemini-2.5-flash
+reasoning_effort: medium
+tools: []
+response_format: ArgumentAnalysisResult
+system_prompt_path: ./prompts/general-purpose-argument-analyst.md
+agent_state: GeneralAgentState # A class name from `agentic_baseline.agent_states`.

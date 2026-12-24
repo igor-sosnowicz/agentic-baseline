@@ -10,11 +10,26 @@ MODEL_PRICING = {
 }
 
 
+def _lookup_pricing(model: str) -> dict[str, Any] | None:
+    """Find pricing for a model, tolerating provider-prefixed ids.
+
+    An exact match wins. Otherwise a bare model name registered in
+    ``MODEL_PRICING`` is matched against the part after the last ``/``
+    (e.g. ``openrouter/deepseek/deepseek-v4`` -> ``deepseek-v4``).
+    """
+    pricing = MODEL_PRICING.get(model)
+
+    if pricing is None and "/" in model:
+        pricing = MODEL_PRICING.get(model.rsplit("/", 1)[-1])
+
+    return pricing
+
+
 def calculate_cost(
     usage: dict[str, Any],
     model: str,
 ) -> float | None:
-    pricing = MODEL_PRICING.get(model)
+    pricing = _lookup_pricing(model)
 
     if pricing is None:
         return None
